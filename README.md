@@ -28,7 +28,13 @@ Do nothing and the goose drives. It loops on its own, so it works as a holiday s
 
 One file, [`index.html`](index.html). No build, no dependencies, no image or audio files in the game: the sprites, the pixel font and the chiptune carols (public-domain tunes) are all drawn and played by the code.
 
+It also runs as a widget in [Pi Roam](https://pi.dev/roam): paste `index.html` into one and everyone who opens it shares a gift count. That is the only thing the `pi.state` and `pi.presence` code does; on the web it stays off.
+
 `tools/record.sh` renders the [greeting video](videos/merry-christmas.mp4), the [gameplay video](videos/goose-mode.mp4) and the link preview. It needs Node, ffmpeg and [agent-browser](https://github.com/vercel-labs/agent-browser).
+
+## Made with Pi
+
+Built in conversation with [Pi](https://pi.dev) in Pi Roam, by [Earendil](https://earendil.com). Thank you, Pi, for making this so much fun to make.
 
 ## License
 
