@@ -8,14 +8,14 @@
 <meta name="author" content="Geet Khosla">
 <meta name="twitter:creator" content="@geetkhosla">
 <meta name="theme-color" content="#0d0b2b">
-<link rel="canonical" href="https://khosla.dev/mc">
-<link rel="icon" type="image/png" href="https://khosla.dev/mc/icon.png">
-<link rel="apple-touch-icon" href="https://khosla.dev/mc/icon.png">
+<link rel="canonical" href="https://khosla.dev/xmas">
+<link rel="icon" type="image/png" href="https://khosla.dev/xmas/icon.png">
+<link rel="apple-touch-icon" href="https://khosla.dev/xmas/icon.png">
 <meta property="og:title" content="The Goose Broke Christmas">
 <meta property="og:description" content="The goose broke the greeting. Help Santa drop presents down the chimneys to fix it.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://khosla.dev/mc">
-<meta property="og:image" content="https://khosla.dev/mc/og.png">
+<meta property="og:url" content="https://khosla.dev/xmas">
+<meta property="og:image" content="https://khosla.dev/xmas/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pixel art: Santa, a goose, a corgi and a reindeer fly over snowy rooftops under a Merry Christmas, Happy Holidays sign. The goose says HONK.">
@@ -37,6 +37,10 @@
   #lang:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
   @media(hover:hover){#lang:hover{background-color:#c8273e}}
   #by{position:fixed;cursor:pointer}#by:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+  #share{position:fixed;left:50%;transform:translateX(-50%);min-height:48px;max-width:calc(100vw - 32px);padding:0 20px;border:0;background:#c8273e;color:#fff;box-shadow:inset 0 0 0 2px #1a1030,inset 0 0 0 4px #fff6e0,0 4px 0 #1a1030;font:700 16px/1.2 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;cursor:pointer}
+  #share[hidden]{display:none}#share:active{transform:translate(-50%,3px);box-shadow:inset 0 0 0 2px #1a1030,inset 0 0 0 4px #fff6e0}#share:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}
+  @media(hover:hover){#share:hover{background:#a81f34}}
+  .btn,#lang,#share{touch-action:manipulation;-webkit-user-select:none;user-select:none}#c{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 </head>
@@ -48,6 +52,7 @@
 <a class="btn" id="gh" href="https://github.com/gvkhosla/goose-broke-christmas" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
 <a class="btn" id="x" href="https://x.com/geetkhosla" target="_blank" rel="noopener" aria-label="Made by @geetkhosla on X" title="Made by @geetkhosla"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
 <select id="lang" aria-label="Language"></select>
+<button id="share" hidden></button>
 <div class="sr" id="live" aria-live="polite"></div>
 <script>
 "use strict";
@@ -118,48 +123,56 @@ en:{name:"English",lines:["MERRY CHRISTMAS","HAPPY HOLIDAYS"],tip:"HO HO HOLD ON
  happy:["SOCKS. AGAIN.","A PUPPY! OH. IT'S A HAM.","IT'S A BRICK. I LOVE IT!","A GIFT CARD FOR A GIFT CARD!","BATTERIES NOT INCLUDED?!","YOU REMEMBERED!","FOR ME? BUT I WAS SO BAD","GRANDMA GOT A DRONE!","IS THIS MY OWN LAMP?","BEST. JUMPER. EVER."],
  angry:["IT'S 3 AM, KEVIN!","MY ROOF!","WE HAVE A DOOR","ONE STAR. WOULD NOT HO AGAIN","DID A GOOSE THROW THAT?"],moon:["TOO COOL FOR YULE","I ONLY WORK NIGHTS","IT'S JUST A PHASE","NICE SLEIGH, NERD"],snow:["MY HEAD!","NOT AGAIN","I CAN SEE MY HOUSE"],
  cat:"IF I FITS, I SITS",full:"WE'RE GOOD, THANKS",street:"FINDERS KEEPERS",perfect:"PERFECT!",honk:"HONK",ho:"HO HO HO!",mode:"GOOSE MODE!",drive:"GOOSE IS DRIVING. TAP TO PLAY!",green:"DROP WHEN THE ARROW IS GREEN",tap:"TAP TAP TAP!",gifts:"YOUR GIFTS",all:"EVERYONE'S",goose:"GOOSE",sky:"TAP THE SKY FOR FIREWORKS",
+ share:"SHARE WITH A FRIEND",copied:"LINK COPIED!",post:"Merry Christmas and happy holidays! 🎄 A goose has something for you:",
  ui:["Sound","Start over","Language","Press Space to drop a present"]},
 da:{name:"Dansk",lines:["GLÆDELIG JUL","OG GODT NYTÅR"],tip:"HO HO HOLD PÅ HUEN",
  up:"FRA OS ALLE HEROPPE TIL JER ALLE DERNEDE!",cut:"BEMÆRK: PÅ GRUND AF BESPARELSER ER NOGLE RENSDYR BLEVET UDSKIFTET.",broke:"GÅSEN ØDELAGDE HILSENEN! SMID GAVER I SKORSTENENE FOR AT FIKSE DEN.",asleep:"PILOTEN SOVER. NU STYRER GÅSEN.",bye:"GLÆDELIG JUL OG GODT NYTÅR TIL JER ALLE!",by:"LAVET AF",
  happy:["SOKKER. IGEN.","EN HVALP! NÅ. EN SKINKE.","EN MURSTEN. JEG ELSKER DEN!","ET GAVEKORT TIL ET GAVEKORT!","ER BATTERIER IKKE INKLUDERET?!","DU HUSKEDE DET!","TIL MIG? JEG VAR JO SÅ SLEM","MORMOR FIK EN DRONE!","ER DET MIN EGEN LAMPE?","VERDENS BEDSTE SWEATER."],
  angry:["KLOKKEN ER 3, KEVIN!","MIT TAG!","VI HAR ALTSÅ EN DØR","ÉN STJERNE. ALDRIG HO IGEN","VAR DET EN GÅS, DER KASTEDE?"],moon:["FOR SEJ TIL JUL","JEG ARBEJDER KUN OM NATTEN","DET ER BARE EN FASE","FLOT KANE, NØRD"],snow:["MIT HOVED!","IKKE NU IGEN","JEG KAN SE MIT HUS"],
  cat:"MIN KASSE NU",full:"VI HAR FÅET, TAK",street:"DEN ER MIN NU",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÅSETID!",drive:"GÅSEN STYRER. TRYK OG SPIL!",green:"SLIP, NÅR PILEN ER GRØN",tap:"TRYK TRYK TRYK!",gifts:"DINE GAVER",all:"ALLES",goose:"GÅS",sky:"TRYK PÅ HIMLEN: FYRVÆRKERI",
+ share:"DEL MED EN VEN",copied:"LINK KOPIERET!",post:"Glædelig jul og godt nytår! 🎄 En gås har noget til dig:",
  ui:["Lyd","Start forfra","Sprog","Tryk på mellemrum for at slippe en gave"]},
 sv:{name:"Svenska",lines:["GOD JUL","OCH GOTT NYTT ÅR"],tip:"HO HO HÅLL I MÖSSAN",
  up:"FRÅN ALLA OSS HÄR UPPE TILL ALLA ER DÄR NERE!",cut:"OBS: PÅ GRUND AV BESPARINGAR HAR VISSA RENAR BYTTS UT.",broke:"GÅSEN HADE SÖNDER HÄLSNINGEN! SLÄPP PAKET I SKORSTENARNA OCH LAGA DEN.",asleep:"PILOTEN SOVER. NU STYR GÅSEN.",bye:"GOD JUL OCH GOTT NYTT ÅR, ALLIHOPA!",by:"GJORT AV",
  happy:["STRUMPOR. IGEN.","EN VALP! JAHA. EN SKINKA.","EN TEGELSTEN. JAG ÄLSKAR DEN!","ETT PRESENTKORT PÅ ETT KORT!","INGÅR INTE BATTERIER?!","DU KOM IHÅG!","TILL MIG? JAG VAR JU SÅ STYGG","MORMOR FICK EN DRÖNARE!","ÄR DET HÄR MIN EGEN LAMPA?","VÄRLDENS BÄSTA TRÖJA."],
  angry:["KLOCKAN ÄR 3, KEVIN!","MITT TAK!","VI HAR EN DÖRR","EN STJÄRNA. ALDRIG MER HO","VAR DET EN GÅS SOM KASTADE?"],moon:["FÖR COOL FÖR JUL","JAG JOBBAR BARA NATT","DET ÄR BARA EN FAS","SNYGG SLÄDE, NÖRD"],snow:["MITT HUVUD!","INTE NU IGEN","JAG SER MITT HUS"],
  cat:"MIN LÅDA NU",full:"VI HAR FÅTT, TACK",street:"DEN ÄR MIN NU",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÅSLÄGE!",drive:"GÅSEN STYR. TRYCK OCH SPELA!",green:"SLÄPP NÄR PILEN ÄR GRÖN",tap:"TRYCK TRYCK TRYCK!",gifts:"DINA PAKET",all:"ALLAS",goose:"GÅS",sky:"TRYCK PÅ HIMLEN: FYRVERKERI",
+ share:"DELA MED EN VÄN",copied:"LÄNK KOPIERAD!",post:"God jul och gott nytt år! 🎄 En gås har något till dig:",
  ui:["Ljud","Börja om","Språk","Tryck på mellanslag för att släppa ett paket"]},
 no:{name:"Norsk",lines:["GOD JUL","OG GODT NYTTÅR"],tip:"HO HO HOLD PÅ LUA",
  up:"FRA ALLE OSS HER OPPE TIL ALLE DERE DER NEDE!",cut:"OBS: PÅ GRUNN AV BUDSJETTKUTT ER NOEN REINSDYR BYTTET UT.",broke:"GÅSA ØDELA HILSENEN! SLIPP GAVER I PIPENE FOR Å FIKSE DEN.",asleep:"PILOTEN SOVER. NÅ STYRER GÅSA.",bye:"GOD JUL OG GODT NYTTÅR, ALLE SAMMEN!",by:"LAGET AV",
  happy:["SOKKER. IGJEN.","EN VALP! Å. EN SKINKE.","EN MURSTEIN. JEG ELSKER DEN!","ET GAVEKORT PÅ ET GAVEKORT!","ER IKKE BATTERIER INKLUDERT?!","DU HUSKET DET!","TIL MEG? JEG VAR JO SÅ SLEM","BESTEMOR FIKK EN DRONE!","ER DETTE MIN EGEN LAMPE?","TIDENES BESTE GENSER."],
  angry:["KLOKKA ER 3, KEVIN!","TAKET MITT!","VI HAR EN DØR","ÉN STJERNE. ALDRI HO IGJEN","VAR DET EN GÅS SOM KASTET?"],moon:["FOR KUL FOR JUL","JEG JOBBER BARE NATT","DET ER BARE EN FASE","FIN SLEDE, NERD"],snow:["HODET MITT!","IKKE NÅ IGJEN","JEG SER HUSET MITT"],
  cat:"MIN ESKE NÅ",full:"VI HAR FÅTT, TAKK",street:"DEN ER MIN NÅ",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÅSEMODUS!",drive:"GÅSA STYRER. TRYKK OG SPILL!",green:"SLIPP NÅR PILEN ER GRØNN",tap:"TRYKK TRYKK TRYKK!",gifts:"DINE GAVER",all:"ALLES",goose:"GÅS",sky:"TRYKK PÅ HIMMELEN: FYRVERKERI",
+ share:"DEL MED EN VENN",copied:"LENKE KOPIERT!",post:"God jul og godt nyttår! 🎄 En gås har noe til deg:",
  ui:["Lyd","Start på nytt","Språk","Trykk på mellomrom for å slippe en gave"]},
 nl:{name:"Nederlands",lines:["VROLIJK KERSTFEEST","FIJNE FEESTDAGEN"],tip:"HO HO HOU JE MUTS VAST",
  up:"VAN ONS ALLEMAAL HIERBOVEN VOOR JULLIE ALLEMAAL DAAR BENEDEN!",cut:"LET OP: DOOR BEZUINIGINGEN ZIJN SOMMIGE RENDIEREN VERVANGEN.",broke:"DE GANS HEEFT DE KERSTWENS GESLOOPT! GOOI CADEAUS IN DE SCHOORSTENEN OM HEM TE MAKEN.",asleep:"PILOOT SLAAPT. DE GANS STUURT NU.",bye:"VROLIJK KERSTFEEST EN FIJNE FEESTDAGEN, ALLEMAAL!",by:"GEMAAKT DOOR",
  happy:["SOKKEN. ALWEER.","EEN PUPPY! O. EEN HAM.","EEN BAKSTEEN. GEWELDIG!","EEN BON VOOR EEN BON!","ZONDER BATTERIJEN?!","JE HEBT ERAAN GEDACHT!","VOOR MIJ? IK WAS ZO STOUT","OMA KREEG EEN DRONE!","IS DIT MIJN EIGEN LAMP?","BESTE. TRUI. OOIT."],
  angry:["HET IS 3 UUR, KEVIN!","MIJN DAK!","WE HEBBEN EEN DEUR","EÉN STER. NOOIT MEER HO","GOOIDE EEN GANS DAT?"],moon:["TE COOL VOOR KERST","IK WERK ALLEEN 'S NACHTS","HET IS MAAR EEN FASE","LEUKE SLEE, NERD"],snow:["MIJN HOOFD!","NIET WEER","IK ZIE MIJN HUIS"],
  cat:"MIJN DOOS NU",full:"WIJ HEBBEN AL, DANK JE",street:"NU IS HIJ VAN MIJ",perfect:"PERFECT!",honk:"HONK",ho:"HO HO HO!",mode:"GANZENTIJD!",drive:"GANS STUURT. TIK OM TE SPELEN!",green:"GOOI ALS DE PIJL GROEN IS",tap:"TIK TIK TIK!",gifts:"CADEAUS",all:"SAMEN",goose:"GANS",sky:"TIK OP DE LUCHT VOOR VUURWERK",
+ share:"DEEL MET EEN VRIEND",copied:"LINK GEKOPIEERD!",post:"Vrolijk kerstfeest en fijne feestdagen! 🎄 Een gans heeft iets voor je:",
  ui:["Geluid","Opnieuw beginnen","Taal","Druk op spatie om een cadeau te laten vallen"]},
 de:{name:"Deutsch",lines:["FROHE WEIHNACHTEN","SCHÖNE FEIERTAGE"],tip:"HO HO HOLT EURE MÜTZEN",
  up:"VON UNS ALLEN HIER OBEN AN EUCH ALLE DA UNTEN!",cut:"HINWEIS: WEGEN SPARMASSNAHMEN WURDEN EINIGE RENTIERE ERSETZT.",broke:"DIE GANS HAT DEN GRUSS KAPUTT GEMACHT! WIRF GESCHENKE IN DIE KAMINE UND REPARIERE IHN.",asleep:"PILOT SCHLÄFT. JETZT LENKT DIE GANS.",bye:"FROHE WEIHNACHTEN UND SCHÖNE FEIERTAGE EUCH ALLEN!",by:"GEMACHT VON",
  happy:["SOCKEN. SCHON WIEDER.","EIN WELPE! OH. EIN SCHINKEN.","EIN ZIEGELSTEIN. ICH LIEBE IHN!","EIN GUTSCHEIN FÜR GUTSCHEINE!","OHNE BATTERIEN?!","DU HAST DRAN GEDACHT!","FÜR MICH? ICH WAR SO FRECH","OMA HAT EINE DROHNE!","IST DAS MEINE EIGENE LAMPE?","BESTER PULLI ALLER ZEITEN."],
  angry:["ES IST 3 UHR, KEVIN!","MEIN DACH!","WIR HABEN EINE TÜR","EIN STERN. NIE WIEDER HO","HAT DAS EINE GANS GEWORFEN?"],moon:["ZU COOL FÜR WEIHNACHTEN","ICH ARBEITE NUR NACHTS","IST NUR EINE PHASE","NETTER SCHLITTEN, NERD"],snow:["MEIN KOPF!","NICHT SCHON WIEDER","ICH SEHE MEIN HAUS"],
  cat:"MEINE KISTE JETZT",full:"WIR HABEN SCHON, DANKE",street:"DAS IST JETZT MEINS",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÄNSEMODUS!",drive:"GANS LENKT. TIPPEN ZUM SPIELEN!",green:"WIRF, WENN DER PFEIL GRÜN IST",tap:"TIPP TIPP TIPP!",gifts:"GESCHENKE",all:"ZUSAMMEN",goose:"GANS",sky:"HIMMEL ANTIPPEN: FEUERWERK",
+ share:"MIT FREUNDEN TEILEN",copied:"LINK KOPIERT!",post:"Frohe Weihnachten und schöne Feiertage! 🎄 Eine Gans hat etwas für dich:",
  ui:["Ton","Neu starten","Sprache","Leertaste drücken, um ein Geschenk abzuwerfen"]},
 fr:{name:"Français",lines:["JOYEUX NOËL","ET BONNES FÊTES"],tip:"HO HO HOP, TENEZ VOS BONNETS",
  up:"DE NOUS TOUS LÀ-HAUT À VOUS TOUS EN BAS!",cut:"AVIS: SUITE À DES COUPES BUDGÉTAIRES, CERTAINS RENNES ONT ÉTÉ REMPLACÉS.",broke:"L'OIE A CASSÉ LE MESSAGE! LÂCHE DES CADEAUX DANS LES CHEMINÉES POUR LE RÉPARER.",asleep:"PILOTE ENDORMI. L'OIE CONDUIT.",bye:"JOYEUX NOËL ET BONNES FÊTES À TOUS!",by:"CRÉÉ PAR",
  happy:["DES CHAUSSETTES. ENCORE.","UN CHIOT! AH. UN JAMBON.","UNE BRIQUE. J'ADORE!","UN BON POUR UN BON CADEAU!","PILES NON FOURNIES?!","TU Y AS PENSÉ!","POUR MOI? J'AI ÉTÉ SI VILAIN","MAMIE A EU UN DRONE!","MAIS C'EST MA LAMPE?","LE MEILLEUR PULL DU MONDE."],
  angry:["IL EST 3 H, KÉVIN!","MON TOIT!","ON A UNE PORTE","UNE ÉTOILE. PLUS JAMAIS HO","C'EST UNE OIE QUI A LANCÉ ÇA?"],moon:["TROP COOL POUR NOËL","JE NE BOSSE QUE LA NUIT","C'EST JUSTE UNE PHASE","JOLI TRAÎNEAU, L'INTELLO"],snow:["MA TÊTE!","PAS ENCORE","JE VOIS MA MAISON"],
  cat:"MA BOÎTE MAINTENANT",full:"C'EST BON, MERCI",street:"C'EST À MOI MAINTENANT",perfect:"PARFAIT!",honk:"HONK",ho:"HO HO HO!",mode:"MODE OIE!",drive:"L'OIE CONDUIT. TOUCHE ET JOUE!",green:"LÂCHE QUAND LA FLÈCHE EST VERTE",tap:"TAPE TAPE TAPE!",gifts:"CADEAUX",all:"ENSEMBLE",goose:"OIE",sky:"TOUCHE LE CIEL: FEUX D'ARTIFICE",
+ share:"PARTAGER À UN AMI",copied:"LIEN COPIÉ!",post:"Joyeux Noël et bonnes fêtes ! 🎄 Une oie a quelque chose pour toi :",
  ui:["Son","Recommencer","Langue","Appuyez sur Espace pour lâcher un cadeau"]},
 hi:{name:"हिन्दी",lines:["मेरी क्रिसमस","छुट्टियाँ मुबारक"],tip:"हो हो होशियार, टोपी संभालो",
  up:"ऊपर से हम सबकी ओर से नीचे आप सबको!",cut:"सूचना: बजट कटौती के कारण कुछ रेनडियर बदल दिए गए हैं।",broke:"हंस ने बधाई संदेश तोड़ दिया! उसे ठीक करने के लिए चिमनियों में तोहफ़े गिराओ।",asleep:"पायलट सो गया। अब हंस चला रहा है।",bye:"आप सभी को मेरी क्रिसमस और छुट्टियाँ मुबारक!",by:"बनाने वाले:",
  happy:["मोज़े। फिर से।","पिल्ला! ओह। ये तो आलू है।","ईंट! मुझे बहुत पसंद है!","गिफ़्ट कार्ड का गिफ़्ट कार्ड!","बैटरी साथ नहीं है?!","आपको याद था!","मेरे लिए? मैं तो शरारती था","दादी को ड्रोन मिला!","ये तो मेरा ही लैंप है?","सबसे बढ़िया स्वेटर!"],
  angry:["रात के 3 बजे हैं, केविन!","मेरी छत!","हमारे यहाँ दरवाज़ा भी है","एक स्टार। दोबारा हो हो नहीं","क्या ये हंस ने फेंका?"],moon:["मैं तो बहुत कूल हूँ","मैं सिर्फ़ रात में काम करता हूँ","ये बस एक दौर है","बढ़िया गाड़ी है"],snow:["मेरा सिर!","फिर से नहीं","मेरा घर दिख रहा है"],
  cat:"अब ये डिब्बा मेरा",full:"हमें मिल गया, शुक्रिया",street:"अब ये मेरा है",perfect:"एकदम सही!",honk:"हॉन्क",ho:"हो हो हो!",mode:"हंस मोड!",drive:"हंस चला रहा है। खेलने के लिए छुएँ!",green:"तीर हरा हो तो गिराओ",tap:"टैप टैप टैप!",gifts:"आपके तोहफ़े",all:"सबके",goose:"हंस",sky:"आतिशबाज़ी के लिए आसमान छुएँ",
+ share:"दोस्त को भेजें",copied:"लिंक कॉपी हो गया!",post:"मेरी क्रिसमस और छुट्टियाँ मुबारक! 🎄 एक हंस आपके लिए कुछ लाया है:",
  ui:["आवाज़","फिर से शुरू करें","भाषा","तोहफ़ा गिराने के लिए स्पेस दबाएँ"]}
 };
 let L=LANGS.en,lang="en",LINES=L.lines,LETTERS=27;
@@ -281,6 +294,7 @@ let gifts=[],bits=[],puffs=[],letters=[],bubbles=[],snow=[],litAt=[],honkAt=-9,h
 let lift=0,liftNow=0; // how much higher the crew flies while delivering, so gifts fall longer
 // three streak points (two gifts, if one is perfect) start Goose Mode: the goose grows and every gift homes in on a chimney
 const NEED=3,MODE=6;let charge=0,mode=0,modeAt=-9,stop=0,pops=[],autoShot=0,modeSoon=0;
+let linger=0,mood="",moodAt=-9,chargeAt=-9;const feel=m=>{mood=m;moodAt=T};
 let work=0; // 27 points repair the whole greeting
 let parade=[]; // kids who ran outside to follow the sleigh
 let moon={x:0,y:0,r:20};
@@ -315,7 +329,7 @@ const mouth=h=>ground-h.h-14-13;
 
 /* ---------- title letters ---------- */
 function titleLayout(){
-  const top=H>260?44:H>200?17:15,room=flyY-top-(H>260?26:14);let best=null;
+  const top=H>260?52:H>200?17:15,room=flyY-top-(H>260?18:14);let best=null;
   const PT=PITCH();for(const ls of [LINES,LINES.flatMap(l=>l.split(" "))]){
     const q=lang==="hi"?2:1,s=Math.min(6,Math.floor((W-14)/Math.max(...ls.map(l=>adv(l,10)/10))*q)/q,Math.floor(room/(ls.length*PT-(q>1?4:1))*q)/q);
     if(s>0&&(!best||s>best.s))best={s,ls};
@@ -368,14 +382,17 @@ const play=n=>{if(ac&&soundOn&&ac.state==="running")sfx[n]()};
 function say(who,t,hold=3.6){dialog={who,t,at:T,hold};live.textContent=t}
 function go(p){phase=p;pt=0;finaleStep=0;
   if(p==="title"){dialog=null;lit=0;litAt=[];buildTitle(calm.matches)}
-  if(p==="play"){dialog=null;charge=0;mode=0;pops=[];work=0;lit=0;litAt=[];letters=[];combo=0;idle=auto?99:0}
+  if(p==="play"){dialog=null;charge=0;linger=0;mode=0;pops=[];work=0;lit=0;litAt=[];letters=[];combo=0;idle=auto?99:0}
   if(p==="finale"){mode=0;buildTitle(calm.matches);play("yay")}
   if(p==="honk"){dialog=null;honk();if(!calm.matches)shake=.5;for(const l of letters){l.loose=true;l.vx=rnd(-40,40);l.vy=rnd(-90,-10);l.delay=0}}
 }
 function honk(){honkAt=T;play("honk")}
-let sleigh=()=>({x:Math.round(Math.max(6,W*.1,Math.min(W*.24,W-196))+Math.sin(T*.7)*3),y:Math.round(flyY-liftNow+Math.sin(T*2)*3)});
+let sleigh=()=>({x:Math.round(Math.max(6,W*.1,Math.min(W*.24,W-196))+Math.max(0,Math.min(W*.24,W-150)-Math.max(6,W*.1,Math.min(W*.24,W-196)))*(lift?liftNow/lift:0)+Math.sin(T*.7)*3),y:Math.round(flyY-liftNow+Math.sin(T*2)*3)});
 const V0=20,GR=230,DRIFT=-12;
-function solve(h){const s=sleigh(),d=mouth(h)-(s.y+12),t=(-V0+Math.sqrt(V0*V0+2*GR*Math.max(1,d)))/GR;return (h.x+h.ch-cam-speed*t)-(s.x+8+DRIFT*t)}
+const cruise=()=>phase==="finale"?0:mode>0?118:phase==="play"&&!auto?44+lit/LETTERS*16:44;
+const pace=(v,dt,slow)=>v+((slow>0?9:cruise())-v)*Math.min(1,dt*(slow>0?7:3));
+function scrollIn(t){let v=speed,l=linger,d=0;for(let q=t;q>0;q-=1/60){const k=Math.min(q,1/60);l-=k;v=pace(v,k,l);d+=v*k}return d}
+function solve(h){const s=sleigh(),d=mouth(h)-(s.y+12),t=(-V0+Math.sqrt(V0*V0+2*GR*Math.max(1,d)))/GR;return (h.x+h.ch-cam-scrollIn(t))-(s.x+8+DRIFT*t)}
 function drop(mine){
   if(T-lastDrop<.22)return;lastDrop=T;const s=sleigh();
   gifts.push({x:s.x+8,y:s.y+12,vx:DRIFT,vy:V0,k:Math.random()*4|0,mine,rest:false,bounced:false});if(mode>0)aim(gifts[gifts.length-1]);play("drop");
@@ -384,15 +401,15 @@ function bubble(o,t,life=2.4,kind){bubbles=mode>0?[]:bubbles.filter(b=>b.o!==o);
 function burst(x,y,n,cols,pow=70,grav=130){for(let i=0;i<n;i++){const a=rnd(0,6.283),v=rnd(.3,1)*pow;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-pow*.4,c:pick(cols),life:rnd(.5,1.2),gr:grav})}if(bits.length>700)bits.splice(0,bits.length-700)}
 function firework(x,y){const c=pick(TC);play("boom");for(let i=0;i<32;i++){const a=i/32*6.283;for(const v of [62,36])bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:v>50?c:"#fff",life:rnd(.8,1.3),gr:30})}}
 function gooseMode(){
-  mode=MODE;modeAt=T;charge=0;stop=.09;honk();if(!calm.matches)shake=.35;const s=sleigh();burst(s.x+58,s.y+4,50,TC,120);
+  linger=0;feel("cheer");  mode=MODE;modeAt=T;charge=0;stop=.09;honk();if(!calm.matches)shake=.35;const s=sleigh();burst(s.x+58,s.y+4,50,TC,120);
   for(const p of gifts)if(!p.rest&&!p.bounced)aim(p)}
 const pop=(t,x,y,c)=>pops.push({t,x,y,c,at:T});
 function aim(p){const h=houses.find(h=>{const x=h.x+h.ch-cam;return !h.done&&!h.aimed&&x>12&&x<W-6});if(h){h.aimed=true;p.home=h;p.x0=p.x;p.y0=p.y;p.age=0}}
-function miss(){combo=0;if(mode<=0)charge=0}
+function miss(){combo=0;feel("gasp");if(mode<=0)charge=Math.max(0,charge-1)}
 function deliver(h,gf){
   const off=Math.abs(gf.x-(h.x+h.ch-cam)),perfect=!gf.home&&off<=3.5;
-  if(phase==="play"&&mode<=0){charge=Math.min(NEED,charge+(perfect?2:1));if(charge>=NEED)modeSoon=T+.26}
-  if(perfect){stop=.05;pop(L.perfect,h.x+h.ch,mouth(h)-32,GOLD);burst(h.x+h.ch-cam,mouth(h),18,[GOLD,"#fff"],95);if(ac)play("ping")}else if(gf.home)pop(L.honk+"!",h.x+h.ch,mouth(h)-32,"#fff");
+  if(phase==="play"&&mode<=0){charge=Math.min(NEED,charge+(perfect?2:1));chargeAt=T;linger=1;if(charge>=NEED)modeSoon=T+.26}
+  if(perfect){feel("cheer");stop=.05;pop(L.perfect,h.x+h.ch,mouth(h)-50,GOLD);burst(h.x+h.ch-cam,mouth(h),18,[GOLD,"#fff"],95);if(ac)play("ping")}else if(gf.home)pop(L.honk+"!",h.x+h.ch,mouth(h)-50,"#fff");
   h.done=T;h.gift=gf.k;h.kid=Math.random()*KIDS.length|0;h.out=false;h.head=null;burst(h.x+h.ch-cam,mouth(h),22,TC);bubble(h,pick(L.happy));play("yay");combo++;
   if(gf.mine){score++;given++;pending++}
   if(phase==="play"){work+=!gf.mine||perfect?2:1;const to=Math.min(LETTERS,Math.round(work/27*LETTERS));for(let i=0;lit<to;i++)litAt[lit++]=T+i*.12}
@@ -432,8 +449,8 @@ for(const k in LANGS){const o=document.createElement("option");o.value=k;o.lang=
 function setLang(k){lang=k;L=LANGS[k];LINES=L.lines;LETTERS=LINES.flatMap(units).filter(u=>u!==" ").length;document.documentElement.lang=k;
   for(const o of picker.options)o.textContent=o.value===k?k.toUpperCase():LANGS[o.value].name;picker.value=k;
   const [a,b,c,d]=L.ui;snd.setAttribute("aria-label",a);again.setAttribute("aria-label",b);picker.setAttribute("aria-label",c+": "+L.name);cv.setAttribute("aria-label",L.bye+" "+d)}
-const open=()=>{for(const o of picker.options)o.textContent=LANGS[o.value].name},shut=()=>{for(const o of picker.options)if(o.value===lang)o.textContent=lang.toUpperCase()};
-picker.addEventListener("pointerdown",open);picker.addEventListener("keydown",open);picker.addEventListener("blur",shut);
+const unfold=()=>{for(const o of picker.options)o.textContent=LANGS[o.value].name},shut=()=>{for(const o of picker.options)if(o.value===lang)o.textContent=lang.toUpperCase()};
+picker.addEventListener("pointerdown",unfold);picker.addEventListener("keydown",unfold);picker.addEventListener("blur",shut);
 picker.addEventListener("change",()=>{setLang(picker.value);keep(lang);gifts=[];bubbles=[];score=0;auto=true;wake();go("title");picker.blur();cv.focus({preventScroll:true})});
 {const code=v=>{v=String(v||"").toLowerCase().slice(0,2);return v==="nb"||v==="nn"?"no":LANGS[v]?v:null};
  setLang(code(new URLSearchParams(location.search).get("lang"))||code(keep())||(navigator.languages||[navigator.language]).map(code).find(Boolean)||"en")}
@@ -457,7 +474,7 @@ const ME="@GEETKHOSLA";
 function update(dt){
   if(stop>0){stop-=dt;return}
   T+=dt;pt+=dt;mode=Math.max(0,mode-dt);if(modeSoon&&T>modeSoon){modeSoon=0;if(phase==="play"&&charge>=NEED)gooseMode()}pops=pops.filter(p=>T-p.at<1);shake=Math.max(0,shake-dt);
-  const want=phase==="finale"?0:mode>0?118:phase==="play"&&!auto?44+lit/LETTERS*16:44;speed+=(want-speed)*Math.min(1,dt*1.5);cam+=speed*dt;liftNow+=((phase==="play"?lift:0)-liftNow)*Math.min(1,dt*2.2);
+  linger=Math.max(0,linger-dt);speed=pace(speed,dt,linger);cam+=speed*dt;liftNow+=((phase==="play"?lift:0)-liftNow)*Math.min(1,dt*2.2);
   while(nextX<cam+W+120)addHouse();while(houses.length&&houses[0].x+houses[0].w+90<cam)houses.shift();
   if(phase==="boot"&&pt>2.4)go("title");
   if(phase==="title"){
@@ -474,9 +491,9 @@ function update(dt){
   }
   if(phase==="finale"){
     if(pt>2&&!finaleStep){finaleStep=1;say("santa",L.bye,4)}
-    if(pt>7&&finaleStep===1){finaleStep=2;say("goose",L.by+" "+ME,6.5)}
+    if(pt>7&&finaleStep===1){finaleStep=2;say("goose",L.by+" "+ME,12)}
     if(!calm.matches&&Math.random()<dt*1.3)firework(rnd(10,W-10),rnd(10,flyY));
-    if(pt>14.5)go("honk");
+    if(pt>20)go("honk");
   }
   if(dialog&&T-dialog.at>dialog.hold+dialog.t.length/38)dialog=null;
   for(const l of letters){if(l.delay>0){l.delay-=dt;continue}
@@ -538,6 +555,7 @@ function drawMoon(){
     const crater=(a,b,c)=>{const cx=x+Math.round(a*r),cy=y+Math.round(b*r);R(cx-c,cy-c+1,c*2+1,c*2-1,"#f3cf8e");R(cx-c+1,cy-c,c*2-1,c*2+1,"#f3cf8e")};
     crater(-.52,.62,2);crater(-.12,.82,1);crater(.42,.68,1);
   }
+  if(!fin&&T>=moonCool&&T-moodAt<1&&phase==="play")moonMood(x,y,r);else{
   const ey=y-Math.round(r*.08),ex=Math.round(r*.36);
   if(fin||T<moonCool){ // shades
     const w=Math.round(r*.5);R(x-ex-w+2,ey-3,(ex+w)*2-3,2,INK);
@@ -547,6 +565,7 @@ function drawMoon(){
     const blink=T%5<.15;for(const q of [-1,1]){const l=x+q*ex-1;if(blink)R(l-1,ey+1,4,1,INK);else{R(l,ey-2,3,5,INK);R(l,ey-2,1,2,"#fff")}
       R(x+q*Math.round(r*.62)-2,ey+4,4,2,"#f7a48b")}
     R(x-3,ey+5,1,1,INK);R(x+3,ey+5,1,1,INK);R(x-2,ey+6,5,1,INK);R(x-1,ey+7,3,1,"#d9576a"); // open smile
+  }
   }
   // a floppy knitted hat: discs shrinking along a curve, so it bends over and hangs to one side
   const sway=calm.matches?0:Math.sin(T*1.6)*.05,P=[[.04,-.72],[.12,-1.98],[-1.02+sway,-1.02]],N=26;
@@ -559,12 +578,18 @@ function drawMoon(){
   for(let q=-bw-1;q<=bw+1;q++){const e=Math.max(0,Math.abs(q)-bw+2);R(x+q,brim(q)-1+e,1,8-e*2,INK)}
   for(let q=-bw;q<=bw;q++){const e=Math.abs(q)>bw-1?1:0,f=(q+99)%4===0?1:0;R(x+q,brim(q)+e+f*0,1,6-e*2,"#fff");R(x+q,brim(q)+4,1,2-e,f||(q+99)%4===1?"#dfe7fb":"#c3cfee")}
 }
+function moonMood(x,y,r){const ex=Math.round(r*.36),ey=y-Math.round(r*.08);
+  if(mood==="cheer"){for(const q of [-1,1]){const l=x+q*ex;R(l-2,ey+1,1,2,INK);R(l-1,ey,3,1,INK);R(l+2,ey+1,1,2,INK);R(x+q*Math.round(r*.66)-2,ey+4,3,2,"#f7836f")}R(x-3,ey+4,7,2,INK);R(x-2,ey+4,5,1,"#fff");R(x-2,ey+6,5,1,"#d9576a");R(x-1,ey+7,3,1,INK)}
+  else{for(const q of [-1,1]){const l=x+q*ex-1;R(l-1,ey-2,5,5,INK);R(l,ey-3,3,7,INK);R(l,ey-2,3,5,"#fff");R(l+1,ey-1,1,2,INK)}R(x-1,ey+5,4,5,INK);R(x,ey+6,2,3,"#a3223f")}}
 function hills(par,base,amp,col,cap){for(let x=0;x<W;x++){const u=x+Math.floor(cam*par),y=Math.round(base-Math.abs(Math.sin(u*.017)*amp+Math.sin(u*.043+1)*amp*.45));R(x,y,1,ground-y,col);if(cap)R(x,y,1,2+(u*7%3),cap)}}
 function pines(par,base,col,snowc){const o=cam*par;for(let i=Math.floor(o/17)-1;i<(o+W)/17+1;i++){const v=Math.abs(i*7919%13),x=Math.round(i*17-o+v),h=16+v;for(let k=0;k<h;k++){const w=((k%7)+k*.3)*.75|0;R(x-w,base-h+k,w*2+1,1,col)}R(x-1,base-h,3,1,snowc);R(x-2,base-h+8,3,1,snowc);R(x-1,base,2,14,col)}}
 function drawHouse(h){
   const x=Math.round(h.x-cam),b=beat(),hop=h.done?Math.round(Math.max(0,1-(T-h.done)*2)*Math.abs(Math.sin((T-h.done)*16))*4):0;
   const y=ground-h.h-Math.round(b*(h.i%2?3:1))-hop,w=h.w,on=h.done||phase==="finale"||phase==="title",[c1,c2]=h.col,top=y-14;
   if(x>W+10||x+w<-10)return;
+  if(h.done&&phase!=="title"){const a=T-h.done-.1,hold=mode>0?.9:1.8;if(a>0&&a<hold+.25){
+    const K=KIDS[h.kid],up=a<.18?a/.18*1.15:a<.28?1.15-(a-.18)*1.5:a>hold?1-(a-hold)/.25:1,jump=a>.3&&a<hold&&!calm.matches?Math.round(Math.abs(Math.sin((a-.3)*9))*5):0,fr=K.stand[Math.sin(a*9)>-.4?0:1],kw=fr.width*2,kh=fr.height*2,gi=GIFTS[h.gift||0],ky=Math.round(top-12-kh*.86*up)-jump;
+    g.drawImage(fr,x+h.ch-(kw>>1)+(a>.3?Math.round(Math.sin(a*6)*1.5):0),ky,kw,kh);g.drawImage(gi,x+h.ch-(gi.width>>1),ky+15)}}
   // chimney
   const cx=x+h.ch;R(cx-7,top-11,15,18,INK);R(cx-6,top-9,13,14,"#b5524f");for(let j=0;j<4;j++){R(cx-6,top-6+j*4,13,1,"#7d3346");R(cx-3+(j%2)*5,top-9+j*4,1,3,"#7d3346")}
   R(cx-9,top-13,19,5,INK);R(cx-8,top-12,17,3,SNOW);R(cx-5,top-12,11,1,INK);
@@ -628,10 +653,11 @@ function drawTeam(){
   for(let x=s.x+42;x<rx+14;x++)R(x,y+9+Math.sin((x-s.x)*.25)*1,1,1,GOLD);
   g.drawImage(SANTA,s.x+16,y-11+(ho?Math.round(Math.abs(Math.sin(T*16))*-3):0));
   g.drawImage(SLEIGH,s.x,y);
-  if(mode<=0)g.drawImage(GOOSE[f],gx+(hk?2:0),y-5+bob(1)-(hk?2:0));if(mode<=0)g.drawImage(HAT,gx+7+(hk?2:0),y-8+bob(1)-(hk?2:0));if(hk){R(gx+19,y+bob(1)-4,3,1,PAL.R)}
-  g.drawImage(CORGI[f],dx,y-5+bob(2));g.drawImage(DEER[f],rx,y-6+bob(3));
-  if(mode>0){const z=mode<.4?1.5:T-modeAt<.12?1.5:2,w=Math.round(20*z),hh=Math.round(20*z),x=gx+10-(w>>1),q=y+14-hh+bob(1),e=v=>Math.round(v*z);
-    g.drawImage(GOOSE[Math.floor(T*16)%4],x,q,w,hh);g.drawImage(HAT,x+e(9),q-e(3),e(HAT.width),e(HAT.height));R(x+e(11),q+e(3),e(5),e(2),INK);R(x+e(12),q+e(3),1,1,"#fff")}
+g.drawImage(CORGI[f],dx,y-5+bob(2));g.drawImage(DEER[f],rx,y-6+bob(3));
+  {const big=mode>0,puff=T-chargeAt<.35?Math.sin((T-chargeAt)/.35*3.14)*.3:0,z=big?mode<.4?1.5:T-modeAt<.12?1.6:2:1+(phase==="play"?charge/NEED*.6+puff:0),w=Math.round(20*z),hh=Math.round(20*z),x=gx+10-(w>>1)+(hk?2:0),q=y+14-hh+bob(1)-(hk?2:0),e=v=>Math.round(v*z);
+    g.drawImage(GOOSE[big?Math.floor(T*16)%4:f],x,q,w,hh);g.drawImage(HAT,x+e(big?9:7),q-e(3),e(HAT.width),e(HAT.height));
+    if(big){R(x+e(11),q+e(3),e(5),e(2),INK);R(x+e(12),q+e(3),1,1,"#fff")}
+    if(phase==="play"&&!big)for(let k=0;k<NEED;k++){const ex=gx+4+k*6,ey=q-e(3)-6-(k<charge&&T-chargeAt<.35?1:0);R(ex-1,ey,6,5,INK);R(ex,ey-1,4,7,INK);R(ex,ey,4,5,k<charge?GOLD:"#4a3f86");if(k<charge)R(ex+1,ey+1,1,1,"#fff")}} // three golden eggs wake her up
   if(Math.sin(T*4)>-.3){g.globalAlpha=.28;disc(rx+22,y+3+bob(3),5,"#ff4a5e");g.globalAlpha=1}
 }
 function teamTalk(){const s=sleigh();
@@ -654,11 +680,7 @@ function drawFoot(){
   if(phase==="play"){ // one message at a time, so nothing overlaps on narrow screens
     if(auto)ctext(L.drive,W/2,y,red);
     else if(!score)ctext(L.green,W/2,y,red);
-    else if(mode>0&&W<320)ctext(L.tap,W/2,y,red);
-    else{const a=L.gifts+" "+score,all=P&&total+pending?L.all+" "+(total+pending):"",x=W-7-NEED*8;
-      text(a,7,y,ink);if(W>=320&&(all||mode>0))ctext(mode>0?L.tap:all,W/2,y,mode>0?red:ink);
-      text(L.goose,x-tw(L.goose)-5,y,ink);const n=mode>0?Math.ceil(mode/MODE*NEED):charge;
-      for(let k=0;k<NEED;k++){R(x+k*8,y,7,7,ink);R(x+k*8+1,y+1,5,5,k<n?(mode>0?TC[(k+Math.floor(T*8))%5]:GOLD):"#d5def5")}}}
+    else{const a=L.gifts+" "+score,all=P&&total+pending?L.all+" "+(total+pending):"";text(a,7,y,ink);const b=mode>0?L.tap:all;if(b)text(b,W-7-tw(b),y,mode>0?red:ink)}}
   if(phase==="finale")ctext(window.footText||L.sky,W/2,y,ink);
   if(phase==="title")ctext(window.footText||L.tip,W/2,y,"#4a3f86");
 }
@@ -666,6 +688,11 @@ function drawFoot(){
 let dlg=null,byKey="";const by=document.getElementById("by");
 function placeLink(){const on=!P&&phase==="finale"&&dialog&&dialog.t.includes(ME)&&dlg,key=on?dlg.join():"";if(key===byKey)return;byKey=key;by.hidden=!on;
   if(on){const k=S/(devicePixelRatio||1);["left","top","width","height"].forEach((n,i)=>{by.style[n]=dlg[i]*k+"px"})}}
+// phones open their own share sheet; elsewhere the link is copied
+const shareB=document.getElementById("share");let copiedAt=-9;
+shareB.onclick=async()=>{const url="https://khosla.dev/xmas"+(lang==="en"?"":"?lang="+lang);
+  try{if(navigator.share&&matchMedia("(pointer: coarse)").matches)await navigator.share({text:L.post,url});else{await navigator.clipboard.writeText(L.post+" "+url);copiedAt=T}}catch(e){if(e.name!=="AbortError")open("https://x.com/intent/post?text="+encodeURIComponent(L.post)+"&url="+encodeURIComponent(url),"_blank","noopener")}};
+function placeShare(){const show=!P&&phase==="finale"&&pt>1.5,t=T-copiedAt<2?L.copied:L.share;if(shareB.hidden===show)shareB.hidden=!show;if(show){if(shareB.textContent!==t)shareB.textContent=t;const b=Math.round((H-ground+26)*S/(devicePixelRatio||1))+"px";if(shareB.style.bottom!==b)shareB.style.bottom=b}}
 function drawDialog(){
   if(!dialog)return;const w=Math.min(W-8,244),lh=lang==="en"?10:lang==="hi"?14:11,up=lang==="hi"?3:lang==="en"?0:1,full=wrap(dialog.t,w-46),h=Math.max(34,full.length*lh+12),x=(W-w)>>1,y=H-h-4;
   let c=Math.floor((T-dialog.at)*38);R(x,y,w,h,INK);R(x+1,y+1,w-2,h-2,"#fff6e0");R(x+3,y+3,w-6,h-6,INK);R(x+4,y+4,w-8,h-8,"#211a52");
@@ -699,11 +726,11 @@ function draw(){
   for(const s of snow)R(s.x,s.y,s.z>.95?2:1,s.z>.95?2:1,s.z>.7?"#fff":"#a79fd8");
   garland();if(phase==="play")drawHud();
   for(const l of letters){if(l.delay>0)continue;const w=!l.loose&&l.vy===0&&!calm.matches?Math.round(Math.sin(T*(phase==="finale"?5:2.4)+l.n*.5)*(phase==="finale"?2:1)):0;stamp(glyph(l.ch,l.s,phase==="finale"?TC[(l.n+Math.floor(T*2))%5]:l.col,"T"),l.x,l.y+w)}
-  teamTalk();if(phase!=="title"&&phase!=="finale")for(const b of bubbles){if(b.o.px)speech(b.t,b.o.px.x,b.o.px.y-8);else{const h=b.o,x=h.x-cam+(b.kind?h.pr:h.ch);if(x>-10&&x<W+10)speech(b.t,x,mouth(h)-(b.kind?6:2))}}
+  teamTalk();if(phase!=="title"&&phase!=="finale")for(const b of bubbles){if(b.o.px)speech(b.t,b.o.px.x,b.o.px.y-8);else{const h=b.o,x=h.x-cam+(b.kind?h.pr:h.ch);if(x>-10&&x<W+10)speech(b.t,x,mouth(h)-(b.kind?6:h.done&&T-h.done<(mode>0?1.1:2)?30:2))}}
   for(const p of pops){const a=T-p.at;if(a<.75||T*12%2<1)ctext(p.t,clamp(p.x-cam,tw(p.t)/2+3,W-tw(p.t)/2-3),p.y-Math.min(1,a*3)*10,p.c,1,"o")}
   if(mode>0&&T-modeAt<1.3){const a=T-modeAt,z=W>=250?3:2,by=Math.round(flyY+16),x=a<.15?(1-a/.15)*-W:0;R(0,by-6,W,7*z+12,INK);R(0,by-4,W,1,GOLD);R(0,by+7*z+3,W,1,GOLD);ctext(L.mode,W/2+x,by,TC[Math.floor(T*10)%5],z,"T")}
   if(moonSay&&T-moonSay.at<2.4&&phase==="play")speech(moonSay.t,moon.x,moon.y-moon.r-1);
-  if(!dialog)drawFoot();drawDialog();placeLink();
+  if(!dialog)drawFoot();drawDialog();placeLink();placeShare();
   g.setTransform(S,0,0,S,0,0);
   if(phase==="title"&&pt<.7&&!calm.matches){const r=pt/.7*Math.hypot(W,H)/2;for(let y=0;y<H;y++){const d=r*r-(y-H/2)**2,w=d>0?Math.sqrt(d):0;R(0,y,Math.max(0,Math.ceil(W/2-w)),1,"#0d0b2b");R(W/2+w,y,W,1,"#0d0b2b")}}
 }

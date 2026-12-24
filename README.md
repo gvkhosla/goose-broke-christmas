@@ -2,7 +2,7 @@
 
 A tiny pixel-art Christmas card you can play. Santa's reindeer budget got cut, a goose joined the team, and now the greeting is in pieces.
 
-**[Play it in your browser](https://khosla.dev/mc)**
+**[Play it in your browser](https://khosla.dev/xmas)**
 
 ![Santa drops a perfect gift, the goose grows huge and honks presents into every chimney, then the disco moon comes out](preview.gif)
 
@@ -11,16 +11,16 @@ A tiny pixel-art Christmas card you can play. Santa's reindeer budget got cut, a
 | Do this | Get this |
 | --- | --- |
 | Tap, click or press Space | Drop a present. Aim for the chimney when its arrow turns green. |
-| Drop it dead center | PERFECT! Fills the goose meter twice as fast. |
-| Fill the goose meter (two or three good drops) | **GOOSE MODE.** Tap like mad: every gift finds a chimney. |
+| Drop it dead center | PERFECT! Counts as two golden eggs. |
+| Collect the three golden eggs above the goose | **GOOSE MODE.** Tap like mad: every gift finds a chimney. |
 | Click the goose or press H | HONK. |
 | Click the moon or Santa | Opinions. |
 | Hit a snowman or a cat | See for yourself. |
 | Tap the sky in the finale | Fireworks |
 
-Every delivery wakes the kids: they go wild in the windows, then run outside and chase the sleigh.
+Every gift makes a kid happy: one pops out of the chimney, the rest go wild in the windows, then they run outside and chase the sleigh.
 
-Play in English, Dansk, Svenska, Norsk, Nederlands, Deutsch, Français or हिन्दी. The game picks your browser's language, the button on the left changes it, and links work too: [`?lang=da`](https://khosla.dev/mc?lang=da).
+Play in English, Dansk, Svenska, Norsk, Nederlands, Deutsch, Français or हिन्दी. The game picks your browser's language, the button on the left changes it, and links work too: [`?lang=da`](https://khosla.dev/xmas?lang=da).
 
 Do nothing and the goose drives. It loops on its own, so it works as a holiday screen too.
 
@@ -45,7 +45,7 @@ Then make it yours. Try asking Pi:
 
 One file, [`index.html`](index.html). No build, no dependencies, no image or audio files in the game: the sprites, the pixel font and the chiptune carols (public-domain tunes) are all drawn and played by the code.
 
-`tools/record.sh` renders the [greeting video](videos/merry-christmas.mp4), the [gameplay video](videos/goose-mode.mp4) and the link preview. It needs Node, ffmpeg and [agent-browser](https://github.com/vercel-labs/agent-browser).
+`tools/record.sh` renders the [greeting video](videos/merry-christmas.mp4), the gameplay video ([wide](videos/goose-mode.mp4), [tall](videos/goose-mode-phone.mp4)) and the link preview. It needs Node, ffmpeg and [agent-browser](https://github.com/vercel-labs/agent-browser).
 
 ## Made with Pi
 

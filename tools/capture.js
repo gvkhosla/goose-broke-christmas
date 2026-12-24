@@ -1,5 +1,5 @@
 // Runs in the page. Steps the game frame by frame and posts PNGs plus the soundtrack to serve.mjs.
-// TAKE is "card" (5 s greeting), "play" (8 s of gameplay) or "art" (link preview image and icon).
+// TAKE is "card" (5 s greeting), "play" and "phone" (10 s of play, wide and tall) or "art" (link preview image and icon).
 (async()=>{
  window.requestAnimationFrame=()=>0;await new Promise(r=>setTimeout(r,200));
  const post=async(name,c)=>fetch("/"+name,{method:"POST",body:await new Promise(r=>c.toBlob(r))});
@@ -21,20 +21,20 @@
   g.drawImage(GOOSE[1],2,4);g.drawImage(HAT,9,1);for(const [x,y] of [[3,4],[6,10],[21,18],[4,16],[20,3]])R(x,y,1,1,"#fff");
   g=k.getContext("2d");g.imageSmoothingEnabled=false;g.drawImage(ic,0,0,192,192);await post("icon.png",k);g=old;return "art";
  }
- const D=TAKE==="card"?5:8,F=60,N=D*F,sr=48000,off=new OfflineAudioContext(1,D*sr,sr);let clock=0;
+ const D=TAKE==="card"?5:10,F=60,N=D*F,sr=48000,off=new OfflineAudioContext(1,D*sr,sr);let clock=0;
  noise=off.createBuffer(1,sr/2,sr);{const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
  master=off.createGain();master.gain.value=.8;master.connect(off.destination);
  ac={get currentTime(){return clock},state:"running",createOscillator:()=>off.createOscillator(),createGain:()=>off.createGain(),createBufferSource:()=>off.createBufferSource()};
  soundOn=true;songKey="";T=0;cam=0;nextX=-30;houses=[];resize();const at=(i,t)=>i===Math.round(t*F),log=[];
  const finale=()=>{letters=[];gifts=[];pops=[];go("finale");window.footText=SIGN;for(const l of letters){l.delay=l.n*.008;l.y=-10;l.vy=260}firework(60,60);firework(W-70,50)};
  if(TAKE==="card"){window.footText="WISHING YOU ALL THE HO HO HO";go("title");for(const l of letters){l.delay=l.n*.022;l.y=-20}pt=.75}
- else{auto=false;go("play");auto=false;idle=0;liftNow=lift;score=9;for(let i=0;i<8;i++)litAt[lit++]=-9;charge=1;speed=50;cam=88}
+ else{auto=false;go("play");auto=false;idle=0;liftNow=lift;score=9;for(let i=0;i<8;i++)litAt[lit++]=-9;charge=0;speed=50;cam=TAKE==="phone"?122:88}
  let tap=0;
  for(let i=0;i<N;i++){clock=i/F;
   if(TAKE==="card"){if(at(i,1.95))go("honk");if(at(i,3.05))finale();if(at(i,3.6))firework(W*.5,95);if(at(i,4.1))firework(W*.62,110);if(at(i,4.5)){firework(40,90);play("ho")}}
   else{idle=0;if(phase==="play"){if(mode>0){if(clock>tap&&houses.some(h=>!h.done&&!h.aimed&&h.x+h.ch-cam>30&&h.x+h.ch-cam<W-50)){tap=clock+.27;drop(true)}}else if(houses.some(h=>!h.done&&Math.abs(solve(h))<.6)){drop(true);log.push("drop "+clock.toFixed(2))}}
    if(mode>0&&!log.mode){log.mode=1;log.push("mode "+clock.toFixed(2))}
-   if(at(i,5.9))finale();if(at(i,6.5))firework(W*.5,95);if(at(i,7))firework(W*.62,110)}
+   if(at(i,8))finale();if(at(i,8.6))firework(W*.5,95);if(at(i,9.1))firework(W*.62,110)}
   update(1/F);draw();music();await post("f"+String(i).padStart(4,"0")+".png",cv);
  }
  const a=(await off.startRendering()).getChannelData(0);await fetch("/a.f32",{method:"POST",body:a.slice().buffer});return [TAKE,W,H,score,...log].join(" ");

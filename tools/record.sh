@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 A="agent-browser --session goose-rec"; mkdir -p videos
 take(){
   node tools/serve.mjs & local P=$!; sleep 1
-  $A set viewport 1920 1080 >/dev/null 2>&1; $A open "http://127.0.0.1:8791/?lang=en" >/dev/null 2>&1
+  $A set viewport ${2:-1920} ${3:-1080} >/dev/null 2>&1; $A open "http://127.0.0.1:8791/?lang=en" >/dev/null 2>&1
   { echo "const TAKE='$1';"; cat tools/capture.js; } | $A eval --stdin
   $A errors; kill $P; wait $P 2>/dev/null || true
 }
@@ -17,6 +17,7 @@ encode(){ # name seconds
 }
 take art; cp fr/og.png fr/icon.png .
 take card; encode merry-christmas 5
-take play; encode goose-mode 8
+take play; encode goose-mode 10
+take phone 1080 1920; encode goose-mode-phone 10
 $A close >/dev/null; rm -rf fr
 ffmpeg -v error -y -i videos/goose-mode.mp4 -vf "fps=15,scale=768:-1:flags=neighbor,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=none" preview.gif
