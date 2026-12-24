@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 A="agent-browser --session goose-rec"; mkdir -p videos
 take(){
   node tools/serve.mjs & local P=$!; sleep 1
-  $A set viewport 1920 1080 >/dev/null 2>&1; $A open http://127.0.0.1:8791/ >/dev/null 2>&1
+  $A set viewport 1920 1080 >/dev/null 2>&1; $A open "http://127.0.0.1:8791/?lang=en" >/dev/null 2>&1
   { echo "const TAKE='$1';"; cat tools/capture.js; } | $A eval --stdin
   $A errors; kill $P; wait $P 2>/dev/null || true
 }

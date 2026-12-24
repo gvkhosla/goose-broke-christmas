@@ -4,7 +4,7 @@
  window.requestAnimationFrame=()=>0;await new Promise(r=>setTimeout(r,200));
  const post=async(name,c)=>fetch("/"+name,{method:"POST",body:await new Promise(r=>c.toBlob(r))});
  let sd=12;Math.random=()=>{sd=(sd*16807)%2147483647;return sd/2147483647}; // every render comes out the same
- const SIGN="MADE WITH LOVE BY @GEETKHOSLA + PI :)";
+ const SIGN="MADE BY @GEETKHOSLA";
  say=()=>{};
  if(TAKE==="art"){
   S=5;W=240;H=126;cv.width=1200;cv.height=630;cam=0;
@@ -28,7 +28,7 @@
  soundOn=true;songKey="";T=0;cam=0;nextX=-30;houses=[];resize();const at=(i,t)=>i===Math.round(t*F),log=[];
  const finale=()=>{letters=[];gifts=[];pops=[];go("finale");window.footText=SIGN;for(const l of letters){l.delay=l.n*.008;l.y=-10;l.vy=260}firework(60,60);firework(W-70,50)};
  if(TAKE==="card"){window.footText="WISHING YOU ALL THE HO HO HO";go("title");for(const l of letters){l.delay=l.n*.022;l.y=-20}pt=.75}
- else{auto=false;go("play");auto=false;idle=0;liftNow=lift;score=9;for(let i=0;i<8;i++)litAt[lit++]=-9;charge=3;speed=50;cam=38}
+ else{auto=false;go("play");auto=false;idle=0;liftNow=lift;score=9;for(let i=0;i<8;i++)litAt[lit++]=-9;charge=1;speed=50;cam=88}
  let tap=0;
  for(let i=0;i<N;i++){clock=i/F;
   if(TAKE==="card"){if(at(i,1.95))go("honk");if(at(i,3.05))finale();if(at(i,3.6))firework(W*.5,95);if(at(i,4.1))firework(W*.62,110);if(at(i,4.5)){firework(40,90);play("ho")}}

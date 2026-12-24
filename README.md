@@ -12,11 +12,15 @@ A tiny pixel-art Christmas card you can play. Santa's reindeer budget got cut, a
 | --- | --- |
 | Tap, click or press Space | Drop a present. Aim for the chimney when its arrow turns green. |
 | Drop it dead center | PERFECT! Fills the goose meter twice as fast. |
-| Fill the goose meter | **GOOSE MODE.** Tap like mad: every gift finds a chimney. |
+| Fill the goose meter (two or three good drops) | **GOOSE MODE.** Tap like mad: every gift finds a chimney. |
 | Click the goose or press H | HONK. |
 | Click the moon or Santa | Opinions. |
 | Hit a snowman or a cat | See for yourself. |
 | Tap the sky in the finale | Fireworks |
+
+Every delivery wakes the kids: they go wild in the windows, then run outside and chase the sleigh.
+
+Play in English, Dansk, Svenska, Norsk, Nederlands, Deutsch, Français or हिन्दी. The game picks your browser's language, the button on the left changes it, and links work too: [`?lang=da`](https://khosla.dev/mc?lang=da).
 
 Do nothing and the goose drives. It loops on its own, so it works as a holiday screen too.
 
@@ -24,16 +28,12 @@ Do nothing and the goose drives. It loops on its own, so it works as a holiday s
 
 One file, [`index.html`](index.html). No build, no dependencies, no image or audio files in the game: the sprites, the pixel font and the chiptune carols (public-domain tunes) are all drawn and played by the code.
 
-Inside [Pi Roam](https://pi.dev/roam), paste it into a widget and everyone who opens it shares one gift count.
-
 `tools/record.sh` renders the [greeting video](videos/merry-christmas.mp4), the [gameplay video](videos/goose-mode.mp4) and the link preview. It needs Node, ffmpeg and [agent-browser](https://github.com/vercel-labs/agent-browser).
-
-## Thank you, Pi
-
-Made with Pi in [Pi Roam](https://pi.dev/roam), by Earendil. Thank you, Pi, for making this so much fun to make.
 
 ## License
 
 [MIT](LICENSE). Remix it, share it, put your own goose in it.
 
 Merry Christmas and happy holidays, everyone!
+
+Made by [@geetkhosla](https://x.com/geetkhosla)
