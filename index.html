@@ -37,9 +37,14 @@
   #lang:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
   @media(hover:hover){#lang:hover{background-color:#c8273e}}
   #by{position:fixed;cursor:pointer}#by:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
-  #share{position:fixed;left:50%;transform:translateX(-50%);min-height:48px;max-width:calc(100vw - 32px);padding:0 20px;border:0;background:#c8273e;color:#fff;box-shadow:inset 0 0 0 2px #1a1030,inset 0 0 0 4px #fff6e0,0 4px 0 #1a1030;font:700 16px/1.2 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;cursor:pointer}
-  #share[hidden]{display:none}#share:active{transform:translate(-50%,3px);box-shadow:inset 0 0 0 2px #1a1030,inset 0 0 0 4px #fff6e0}#share:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}
-  @media(hover:hover){#share:hover{background:#a81f34}}
+  #share{position:fixed;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:.6em;width:min(420px,calc(100vw - 32px));min-height:84px;padding:14px 18px;border:0;cursor:pointer;
+    color:#fff6e0;font:800 clamp(17px,5vw,22px)/1.15 ui-monospace,Menlo,Consolas,monospace;text-shadow:0 2px 0 #0e4a2a,2px 0 0 #0e4a2a;text-align:center;
+    box-shadow:0 0 0 3px #1a1030,0 9px 0 3px #1a1030,0 0 34px 8px rgba(255,211,77,.55);animation:bob 1.05s steps(4) infinite alternate}
+  #share{background:linear-gradient(#1f9a55 0 58%,#17804a 58%) 50%/calc(100% - 20px) calc(100% - 20px) no-repeat,repeating-linear-gradient(135deg,#e23b4e 0 12px,#fff 12px 24px) 0 0/calc(100% + 34px) 100%}
+  #share i{font-style:normal;font-size:1.7em;line-height:1;text-shadow:none}#share span{min-width:0}
+  @keyframes bob{to{margin-bottom:6px}}@media(prefers-reduced-motion:reduce){#share{animation:none}}
+  #share[hidden]{display:none}#share:active{transform:translate(-50%,6px);box-shadow:0 0 0 3px #1a1030,0 3px 0 3px #1a1030}#share:focus-visible{outline:4px solid #ffd34d;outline-offset:6px}
+  @media(hover:hover){#share:hover{filter:brightness(1.1)}}
   .btn,#lang,#share{touch-action:manipulation;-webkit-user-select:none;user-select:none}#c{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
@@ -52,7 +57,7 @@
 <a class="btn" id="gh" href="https://github.com/gvkhosla/goose-broke-christmas" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
 <a class="btn" id="x" href="https://x.com/geetkhosla" target="_blank" rel="noopener" aria-label="Made by @geetkhosla on X" title="Made by @geetkhosla"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
 <select id="lang" aria-label="Language"></select>
-<button id="share" hidden></button>
+<button id="share" hidden><i aria-hidden="true">🎁</i><span></span><i aria-hidden="true">🎄</i></button>
 <div class="sr" id="live" aria-live="polite"></div>
 <script>
 "use strict";
@@ -75,14 +80,17 @@ Object.assign(FONT,{"Æ":[0x7E,9,0x7F,0x49,0x41],"Ø":[0x7E,0x51,0x49,0x45,0x3F]
 const MARK={ring:[[2,-3],[1,-2],[3,-2],[2,-1]],uml:[[1,-2],[3,-2]],acute:[[3,-3],[2,-2]],grave:[[1,-3],[2,-2]],circ:[[2,-3],[1,-2],[3,-2]],ced:[[2,7],[1,8]]};
 const ACC={"Å":"Aring","Ä":"Auml","Ö":"Ouml","Ü":"Uuml","Ë":"Euml","Ï":"Iuml","É":"Eacute","È":"Egrave","À":"Agrave","Ù":"Ugrave","Ê":"Ecirc","Â":"Acirc","Î":"Icirc","Ô":"Ocirc","Û":"Ucirc","Ç":"Cced"};
 const on=(ch,x,y)=>{const a=ACC[ch];if(a&&MARK[a.slice(1)].some(m=>m[0]===x&&m[1]===y))return true;const f=FONT[a?a[0]:ch];return !!f&&x>=0&&x<5&&y>=0&&y<8&&!!(f[x]>>y&1)};
+const EMO=/\p{Extended_Pictographic}/u,isEmo=t=>EMO.test(t);
 const cache=new Map(),DEVA=/([\u0900-\u097F\u200c\u200d]+)/,isDeva=t=>DEVA.test(t);
 const ruler=mk(1,1).getContext("2d"),devaFont=px=>`700 ${px}px "Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",Mangal,sans-serif`;
 const cell=()=>Math.max(1,S>>1),widths=new Map();
 function devaW(t,s){const k=t+s;let w=widths.get(k);if(w==null){ruler.font=devaFont(110);w=Math.ceil(ruler.measureText(t).width/10*s);widths.set(k,w)}return w}
 // style: "" plain, "o" outlined, "T" title with snow on top. A glyph knows its own offset and size.
 function glyph(ch,s,col,style){
-  const deva=isDeva(ch),key=ch+"|"+s+col+style+(deva?S:"");let c=cache.get(key);if(c)return c;if(cache.size>4000)cache.clear();
+  const deva=isDeva(ch),key=ch+"|"+s+col+style+(deva||isEmo(ch)?S:"");let c=cache.get(key);if(c)return c;if(cache.size>4000)cache.clear();
   const o=style?s>2?2:1:0;
+  if(isEmo(ch)){const d=S/cell(),px=Math.round(13*s*d);c=mk(px,px);const q=c.getContext("2d");q.font=`${Math.round(px*.84)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;q.textAlign="center";q.textBaseline="middle";q.fillStyle="#000";q.fillText(ch,px/2,px*.54);
+    c.ox=0;c.oy=3*s;c.lw=c.lh=px/d;cache.set(key,c);return c}
   if(deva){ // shaped by the browser, then cut into hard pixels half the size of the art's
     const d=S/cell(),w=devaW(ch,s),pad=3+o,H=17*s+o*2+2,mask=mk(Math.ceil((w+pad*2)*d),Math.ceil(H*d)),m=mask.getContext("2d");
     m.font=devaFont(11*s*d);m.fillStyle="#fff";m.fillText(ch,pad*d,(5*s+o+7*s)*d);
@@ -106,10 +114,10 @@ const stamp=(c,x,y)=>g.drawImage(c,Math.round(x)-c.ox,Math.round(y)-c.oy,c.lw,c.
 // what a reader sees as one letter: Hindi syllables stay whole
 const seg=typeof Intl!=="undefined"&&Intl.Segmenter?new Intl.Segmenter("hi",{granularity:"grapheme"}):null;
 function units(t){if(!isDeva(t)||!seg)return [...t];const out=[];for(const {segment:u} of seg.segment(t)){const p=out[out.length-1];if(p&&/\u094d$/.test(p)&&isDeva(u))out[out.length-1]+=u;else out.push(u)}return out}
-const runs=t=>t.split(DEVA).filter(Boolean),advOf=(u,s)=>isDeva(u)?devaW(u,s):[...u].length*6*s;
+const RUN=/([\u0900-\u097F\u200c\u200d]+|\p{Extended_Pictographic})/u,runs=t=>t.split(RUN).filter(Boolean),advOf=(u,s)=>isDeva(u)?devaW(u,s):isEmo(u)?14*s:[...u].length*6*s;
 const adv=(t,s=1)=>{let w=0;for(const u of runs(t))w+=advOf(u,s);return w};
 const tw=(t,s=1)=>adv(t,s)-(t&&!isDeva(t[t.length-1])?s:0);
-function text(t,x,y,col,s=1,style=""){for(const u of runs(t)){if(isDeva(u)){stamp(glyph(u,s,col,style),x,y);x+=devaW(u,s)}else for(const ch of u){if(ch!==" ")stamp(glyph(ch,s,col,style),x,y);x+=6*s}}}
+function text(t,x,y,col,s=1,style=""){for(const u of runs(t)){if(isDeva(u)||isEmo(u)){stamp(glyph(u,s,col,style),x,y);x+=advOf(u,s)}else for(const ch of u){if(ch!==" ")stamp(glyph(ch,s,col,style),x,y);x+=6*s}}}
 const ctext=(t,x,y,...r)=>text(t,x-tw(t,r[1]||1)/2,y,...r);
 // letters of a line with their places, for the greeting that falls apart
 const spread=(l,s)=>{let x=0;const out=[];for(const u of units(l)){if(u!==" ")out.push({ch:u,x});x+=advOf(u,s)}return out};
@@ -120,58 +128,58 @@ function wrap(t,px){const out=[];let l="";for(const w of t.split(" ")){if(tw((l+
 const LANGS={
 en:{name:"English",lines:["MERRY CHRISTMAS","HAPPY HOLIDAYS"],tip:"HO HO HOLD ON TO YOUR HATS",
  up:"FROM ALL OF US UP HERE TO ALL OF YOU DOWN THERE!",cut:"NOTICE: DUE TO BUDGET CUTS, SOME REINDEER HAVE BEEN REPLACED.",broke:"THE GOOSE BROKE THE GREETING! DROP PRESENTS IN CHIMNEYS TO FIX IT.",asleep:"PILOT ASLEEP. GOOSE IS DRIVING NOW.",bye:"MERRY CHRISTMAS AND HAPPY HOLIDAYS, EVERYONE!",by:"MADE BY",
- happy:["SOCKS. AGAIN.","A PUPPY! OH. IT'S A HAM.","IT'S A BRICK. I LOVE IT!","A GIFT CARD FOR A GIFT CARD!","BATTERIES NOT INCLUDED?!","YOU REMEMBERED!","FOR ME? BUT I WAS SO BAD","GRANDMA GOT A DRONE!","IS THIS MY OWN LAMP?","BEST. JUMPER. EVER."],
- angry:["IT'S 3 AM, KEVIN!","MY ROOF!","WE HAVE A DOOR","ONE STAR. WOULD NOT HO AGAIN","DID A GOOSE THROW THAT?"],moon:["TOO COOL FOR YULE","I ONLY WORK NIGHTS","IT'S JUST A PHASE","NICE SLEIGH, NERD"],snow:["MY HEAD!","NOT AGAIN","I CAN SEE MY HOUSE"],
- cat:"IF I FITS, I SITS",full:"WE'RE GOOD, THANKS",street:"FINDERS KEEPERS",perfect:"PERFECT!",honk:"HONK",ho:"HO HO HO!",mode:"GOOSE MODE!",drive:"GOOSE IS DRIVING. TAP TO PLAY!",green:"DROP WHEN THE ARROW IS GREEN",tap:"TAP TAP TAP!",gifts:"YOUR GIFTS",all:"EVERYONE'S",goose:"GOOSE",sky:"TAP THE SKY FOR FIREWORKS",
+ happy:["BEST DAY EVER! 🤩", "A PUPPY?! 🐶", "THANKS SANTA! 🎅", "WOOHOO! 🎉", "SOCKS... 🧦😐", "MINE! MINE! 😍", "I WAS SO GOOD 😇", "NO BEDTIME! 😜", "IS IT PIZZA? 🍕", "I LOVE IT! 💖"],
+ angry:["IT'S 3 AM! 😴", "MY ROOF! 😱", "USE THE DOOR! 🚪", "BAD GOOSE! 😡"],moon:["TOO COOL FOR YULE","I ONLY WORK NIGHTS","IT'S JUST A PHASE","NICE SLEIGH, NERD"],snow:["MY HEAD! 😵", "NOT AGAIN 🙄", "WHEEE! 🤪"],
+ cat:"MINE NOW 😼",full:"ONE IS ENOUGH 😅",street:"FREE GIFT! 👀",perfect:"PERFECT!",honk:"HONK",ho:"HO HO HO!",mode:"GOOSE MODE!",drive:"GOOSE IS DRIVING. TAP TO PLAY!",green:"DROP WHEN THE ARROW IS GREEN",tap:"TAP TAP TAP!",gifts:"YOUR GIFTS",all:"EVERYONE'S",goose:"GOOSE",sky:"TAP THE SKY FOR FIREWORKS",
  share:"SHARE WITH A FRIEND",copied:"LINK COPIED!",post:"Merry Christmas and happy holidays! 🎄 A goose has something for you:",
  ui:["Sound","Start over","Language","Press Space to drop a present"]},
 da:{name:"Dansk",lines:["GLÆDELIG JUL","OG GODT NYTÅR"],tip:"HO HO HOLD PÅ HUEN",
  up:"FRA OS ALLE HEROPPE TIL JER ALLE DERNEDE!",cut:"BEMÆRK: PÅ GRUND AF BESPARELSER ER NOGLE RENSDYR BLEVET UDSKIFTET.",broke:"GÅSEN ØDELAGDE HILSENEN! SMID GAVER I SKORSTENENE FOR AT FIKSE DEN.",asleep:"PILOTEN SOVER. NU STYRER GÅSEN.",bye:"GLÆDELIG JUL OG GODT NYTÅR TIL JER ALLE!",by:"LAVET AF",
- happy:["SOKKER. IGEN.","EN HVALP! NÅ. EN SKINKE.","EN MURSTEN. JEG ELSKER DEN!","ET GAVEKORT TIL ET GAVEKORT!","ER BATTERIER IKKE INKLUDERET?!","DU HUSKEDE DET!","TIL MIG? JEG VAR JO SÅ SLEM","MORMOR FIK EN DRONE!","ER DET MIN EGEN LAMPE?","VERDENS BEDSTE SWEATER."],
- angry:["KLOKKEN ER 3, KEVIN!","MIT TAG!","VI HAR ALTSÅ EN DØR","ÉN STJERNE. ALDRIG HO IGEN","VAR DET EN GÅS, DER KASTEDE?"],moon:["FOR SEJ TIL JUL","JEG ARBEJDER KUN OM NATTEN","DET ER BARE EN FASE","FLOT KANE, NØRD"],snow:["MIT HOVED!","IKKE NU IGEN","JEG KAN SE MIT HUS"],
- cat:"MIN KASSE NU",full:"VI HAR FÅET, TAK",street:"DEN ER MIN NU",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÅSETID!",drive:"GÅSEN STYRER. TRYK OG SPIL!",green:"SLIP, NÅR PILEN ER GRØN",tap:"TRYK TRYK TRYK!",gifts:"DINE GAVER",all:"ALLES",goose:"GÅS",sky:"TRYK PÅ HIMLEN: FYRVÆRKERI",
+ happy:["BEDSTE DAG! 🤩", "EN HVALP?! 🐶", "TAK JULEMAND! 🎅", "JUHUU! 🎉", "SOKKER... 🧦😐", "MIN! MIN! 😍", "JEG VAR SÅ SØD 😇", "INGEN SENGETID! 😜", "ER DET PIZZA? 🍕", "JEG ELSKER DEN! 💖"],
+ angry:["KL. ER 3! 😴", "MIT TAG! 😱", "BRUG DØREN! 🚪", "DUMME GÅS! 😡"],moon:["FOR SEJ TIL JUL","JEG ARBEJDER KUN OM NATTEN","DET ER BARE EN FASE","FLOT KANE, NØRD"],snow:["MIT HOVED! 😵", "IKKE IGEN 🙄", "HUIII! 🤪"],
+ cat:"MIN NU 😼",full:"ÉN ER NOK 😅",street:"GRATIS GAVE! 👀",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÅSETID!",drive:"GÅSEN STYRER. TRYK OG SPIL!",green:"SLIP, NÅR PILEN ER GRØN",tap:"TRYK TRYK TRYK!",gifts:"DINE GAVER",all:"ALLES",goose:"GÅS",sky:"TRYK PÅ HIMLEN: FYRVÆRKERI",
  share:"DEL MED EN VEN",copied:"LINK KOPIERET!",post:"Glædelig jul og godt nytår! 🎄 En gås har noget til dig:",
  ui:["Lyd","Start forfra","Sprog","Tryk på mellemrum for at slippe en gave"]},
 sv:{name:"Svenska",lines:["GOD JUL","OCH GOTT NYTT ÅR"],tip:"HO HO HÅLL I MÖSSAN",
  up:"FRÅN ALLA OSS HÄR UPPE TILL ALLA ER DÄR NERE!",cut:"OBS: PÅ GRUND AV BESPARINGAR HAR VISSA RENAR BYTTS UT.",broke:"GÅSEN HADE SÖNDER HÄLSNINGEN! SLÄPP PAKET I SKORSTENARNA OCH LAGA DEN.",asleep:"PILOTEN SOVER. NU STYR GÅSEN.",bye:"GOD JUL OCH GOTT NYTT ÅR, ALLIHOPA!",by:"GJORT AV",
- happy:["STRUMPOR. IGEN.","EN VALP! JAHA. EN SKINKA.","EN TEGELSTEN. JAG ÄLSKAR DEN!","ETT PRESENTKORT PÅ ETT KORT!","INGÅR INTE BATTERIER?!","DU KOM IHÅG!","TILL MIG? JAG VAR JU SÅ STYGG","MORMOR FICK EN DRÖNARE!","ÄR DET HÄR MIN EGEN LAMPA?","VÄRLDENS BÄSTA TRÖJA."],
- angry:["KLOCKAN ÄR 3, KEVIN!","MITT TAK!","VI HAR EN DÖRR","EN STJÄRNA. ALDRIG MER HO","VAR DET EN GÅS SOM KASTADE?"],moon:["FÖR COOL FÖR JUL","JAG JOBBAR BARA NATT","DET ÄR BARA EN FAS","SNYGG SLÄDE, NÖRD"],snow:["MITT HUVUD!","INTE NU IGEN","JAG SER MITT HUS"],
- cat:"MIN LÅDA NU",full:"VI HAR FÅTT, TACK",street:"DEN ÄR MIN NU",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÅSLÄGE!",drive:"GÅSEN STYR. TRYCK OCH SPELA!",green:"SLÄPP NÄR PILEN ÄR GRÖN",tap:"TRYCK TRYCK TRYCK!",gifts:"DINA PAKET",all:"ALLAS",goose:"GÅS",sky:"TRYCK PÅ HIMLEN: FYRVERKERI",
+ happy:["BÄSTA DAGEN! 🤩", "EN VALP?! 🐶", "TACK TOMTEN! 🎅", "JIPPI! 🎉", "STRUMPOR... 🧦😐", "MIN! MIN! 😍", "JAG VAR SÅ SNÄLL 😇", "INGEN LÄGGDAGS! 😜", "ÄR DET PIZZA? 🍕", "JAG ÄLSKAR DEN! 💖"],
+ angry:["KL. ÄR 3! 😴", "MITT TAK! 😱", "TA DÖRREN! 🚪", "DUMMA GÅS! 😡"],moon:["FÖR COOL FÖR JUL","JAG JOBBAR BARA NATT","DET ÄR BARA EN FAS","SNYGG SLÄDE, NÖRD"],snow:["MITT HUVUD! 😵", "INTE IGEN 🙄", "HUIII! 🤪"],
+ cat:"MIN NU 😼",full:"EN RÄCKER 😅",street:"GRATIS PAKET! 👀",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÅSLÄGE!",drive:"GÅSEN STYR. TRYCK OCH SPELA!",green:"SLÄPP NÄR PILEN ÄR GRÖN",tap:"TRYCK TRYCK TRYCK!",gifts:"DINA PAKET",all:"ALLAS",goose:"GÅS",sky:"TRYCK PÅ HIMLEN: FYRVERKERI",
  share:"DELA MED EN VÄN",copied:"LÄNK KOPIERAD!",post:"God jul och gott nytt år! 🎄 En gås har något till dig:",
  ui:["Ljud","Börja om","Språk","Tryck på mellanslag för att släppa ett paket"]},
 no:{name:"Norsk",lines:["GOD JUL","OG GODT NYTTÅR"],tip:"HO HO HOLD PÅ LUA",
  up:"FRA ALLE OSS HER OPPE TIL ALLE DERE DER NEDE!",cut:"OBS: PÅ GRUNN AV BUDSJETTKUTT ER NOEN REINSDYR BYTTET UT.",broke:"GÅSA ØDELA HILSENEN! SLIPP GAVER I PIPENE FOR Å FIKSE DEN.",asleep:"PILOTEN SOVER. NÅ STYRER GÅSA.",bye:"GOD JUL OG GODT NYTTÅR, ALLE SAMMEN!",by:"LAGET AV",
- happy:["SOKKER. IGJEN.","EN VALP! Å. EN SKINKE.","EN MURSTEIN. JEG ELSKER DEN!","ET GAVEKORT PÅ ET GAVEKORT!","ER IKKE BATTERIER INKLUDERT?!","DU HUSKET DET!","TIL MEG? JEG VAR JO SÅ SLEM","BESTEMOR FIKK EN DRONE!","ER DETTE MIN EGEN LAMPE?","TIDENES BESTE GENSER."],
- angry:["KLOKKA ER 3, KEVIN!","TAKET MITT!","VI HAR EN DØR","ÉN STJERNE. ALDRI HO IGJEN","VAR DET EN GÅS SOM KASTET?"],moon:["FOR KUL FOR JUL","JEG JOBBER BARE NATT","DET ER BARE EN FASE","FIN SLEDE, NERD"],snow:["HODET MITT!","IKKE NÅ IGJEN","JEG SER HUSET MITT"],
- cat:"MIN ESKE NÅ",full:"VI HAR FÅTT, TAKK",street:"DEN ER MIN NÅ",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÅSEMODUS!",drive:"GÅSA STYRER. TRYKK OG SPILL!",green:"SLIPP NÅR PILEN ER GRØNN",tap:"TRYKK TRYKK TRYKK!",gifts:"DINE GAVER",all:"ALLES",goose:"GÅS",sky:"TRYKK PÅ HIMMELEN: FYRVERKERI",
+ happy:["BESTE DAGEN! 🤩", "EN VALP?! 🐶", "TAKK NISSEN! 🎅", "JIPPI! 🎉", "SOKKER... 🧦😐", "MIN! MIN! 😍", "JEG VAR SÅ SNILL 😇", "INGEN LEGGETID! 😜", "ER DET PIZZA? 🍕", "JEG ELSKER DEN! 💖"],
+ angry:["KL. ER 3! 😴", "TAKET MITT! 😱", "BRUK DØRA! 🚪", "DUMME GÅS! 😡"],moon:["FOR KUL FOR JUL","JEG JOBBER BARE NATT","DET ER BARE EN FASE","FIN SLEDE, NERD"],snow:["HODET MITT! 😵", "IKKE IGJEN 🙄", "HUIII! 🤪"],
+ cat:"MIN NÅ 😼",full:"ÉN ER NOK 😅",street:"GRATIS GAVE! 👀",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÅSEMODUS!",drive:"GÅSA STYRER. TRYKK OG SPILL!",green:"SLIPP NÅR PILEN ER GRØNN",tap:"TRYKK TRYKK TRYKK!",gifts:"DINE GAVER",all:"ALLES",goose:"GÅS",sky:"TRYKK PÅ HIMMELEN: FYRVERKERI",
  share:"DEL MED EN VENN",copied:"LENKE KOPIERT!",post:"God jul og godt nyttår! 🎄 En gås har noe til deg:",
  ui:["Lyd","Start på nytt","Språk","Trykk på mellomrom for å slippe en gave"]},
 nl:{name:"Nederlands",lines:["VROLIJK KERSTFEEST","FIJNE FEESTDAGEN"],tip:"HO HO HOU JE MUTS VAST",
  up:"VAN ONS ALLEMAAL HIERBOVEN VOOR JULLIE ALLEMAAL DAAR BENEDEN!",cut:"LET OP: DOOR BEZUINIGINGEN ZIJN SOMMIGE RENDIEREN VERVANGEN.",broke:"DE GANS HEEFT DE KERSTWENS GESLOOPT! GOOI CADEAUS IN DE SCHOORSTENEN OM HEM TE MAKEN.",asleep:"PILOOT SLAAPT. DE GANS STUURT NU.",bye:"VROLIJK KERSTFEEST EN FIJNE FEESTDAGEN, ALLEMAAL!",by:"GEMAAKT DOOR",
- happy:["SOKKEN. ALWEER.","EEN PUPPY! O. EEN HAM.","EEN BAKSTEEN. GEWELDIG!","EEN BON VOOR EEN BON!","ZONDER BATTERIJEN?!","JE HEBT ERAAN GEDACHT!","VOOR MIJ? IK WAS ZO STOUT","OMA KREEG EEN DRONE!","IS DIT MIJN EIGEN LAMP?","BESTE. TRUI. OOIT."],
- angry:["HET IS 3 UUR, KEVIN!","MIJN DAK!","WE HEBBEN EEN DEUR","EÉN STER. NOOIT MEER HO","GOOIDE EEN GANS DAT?"],moon:["TE COOL VOOR KERST","IK WERK ALLEEN 'S NACHTS","HET IS MAAR EEN FASE","LEUKE SLEE, NERD"],snow:["MIJN HOOFD!","NIET WEER","IK ZIE MIJN HUIS"],
- cat:"MIJN DOOS NU",full:"WIJ HEBBEN AL, DANK JE",street:"NU IS HIJ VAN MIJ",perfect:"PERFECT!",honk:"HONK",ho:"HO HO HO!",mode:"GANZENTIJD!",drive:"GANS STUURT. TIK OM TE SPELEN!",green:"GOOI ALS DE PIJL GROEN IS",tap:"TIK TIK TIK!",gifts:"CADEAUS",all:"SAMEN",goose:"GANS",sky:"TIK OP DE LUCHT VOOR VUURWERK",
+ happy:["BESTE DAG OOIT! 🤩", "EEN PUPPY?! 🐶", "DANK JE, KERSTMAN! 🎅", "JOEPIE! 🎉", "SOKKEN... 🧦😐", "VAN MIJ! 😍", "IK WAS ZO LIEF 😇", "NIET NAAR BED! 😜", "IS HET PIZZA? 🍕", "GEWELDIG! 💖"],
+ angry:["HET IS 3 UUR! 😴", "MIJN DAK! 😱", "NEEM DE DEUR! 🚪", "STOUTE GANS! 😡"],moon:["TE COOL VOOR KERST","IK WERK ALLEEN 'S NACHTS","HET IS MAAR EEN FASE","LEUKE SLEE, NERD"],snow:["MIJN HOOFD! 😵", "NIET WEER 🙄", "JOEHOE! 🤪"],
+ cat:"NU VAN MIJ 😼",full:"ÉÉN IS GENOEG 😅",street:"GRATIS CADEAU! 👀",perfect:"PERFECT!",honk:"HONK",ho:"HO HO HO!",mode:"GANZENTIJD!",drive:"GANS STUURT. TIK OM TE SPELEN!",green:"GOOI ALS DE PIJL GROEN IS",tap:"TIK TIK TIK!",gifts:"CADEAUS",all:"SAMEN",goose:"GANS",sky:"TIK OP DE LUCHT VOOR VUURWERK",
  share:"DEEL MET EEN VRIEND",copied:"LINK GEKOPIEERD!",post:"Vrolijk kerstfeest en fijne feestdagen! 🎄 Een gans heeft iets voor je:",
  ui:["Geluid","Opnieuw beginnen","Taal","Druk op spatie om een cadeau te laten vallen"]},
 de:{name:"Deutsch",lines:["FROHE WEIHNACHTEN","SCHÖNE FEIERTAGE"],tip:"HO HO HOLT EURE MÜTZEN",
  up:"VON UNS ALLEN HIER OBEN AN EUCH ALLE DA UNTEN!",cut:"HINWEIS: WEGEN SPARMASSNAHMEN WURDEN EINIGE RENTIERE ERSETZT.",broke:"DIE GANS HAT DEN GRUSS KAPUTT GEMACHT! WIRF GESCHENKE IN DIE KAMINE UND REPARIERE IHN.",asleep:"PILOT SCHLÄFT. JETZT LENKT DIE GANS.",bye:"FROHE WEIHNACHTEN UND SCHÖNE FEIERTAGE EUCH ALLEN!",by:"GEMACHT VON",
- happy:["SOCKEN. SCHON WIEDER.","EIN WELPE! OH. EIN SCHINKEN.","EIN ZIEGELSTEIN. ICH LIEBE IHN!","EIN GUTSCHEIN FÜR GUTSCHEINE!","OHNE BATTERIEN?!","DU HAST DRAN GEDACHT!","FÜR MICH? ICH WAR SO FRECH","OMA HAT EINE DROHNE!","IST DAS MEINE EIGENE LAMPE?","BESTER PULLI ALLER ZEITEN."],
- angry:["ES IST 3 UHR, KEVIN!","MEIN DACH!","WIR HABEN EINE TÜR","EIN STERN. NIE WIEDER HO","HAT DAS EINE GANS GEWORFEN?"],moon:["ZU COOL FÜR WEIHNACHTEN","ICH ARBEITE NUR NACHTS","IST NUR EINE PHASE","NETTER SCHLITTEN, NERD"],snow:["MEIN KOPF!","NICHT SCHON WIEDER","ICH SEHE MEIN HAUS"],
- cat:"MEINE KISTE JETZT",full:"WIR HABEN SCHON, DANKE",street:"DAS IST JETZT MEINS",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÄNSEMODUS!",drive:"GANS LENKT. TIPPEN ZUM SPIELEN!",green:"WIRF, WENN DER PFEIL GRÜN IST",tap:"TIPP TIPP TIPP!",gifts:"GESCHENKE",all:"ZUSAMMEN",goose:"GANS",sky:"HIMMEL ANTIPPEN: FEUERWERK",
+ happy:["BESTER TAG! 🤩", "EIN WELPE?! 🐶", "DANKE, SANTA! 🎅", "JUHU! 🎉", "SOCKEN... 🧦😐", "MEINS! MEINS! 😍", "ICH WAR SO BRAV 😇", "NICHT INS BETT! 😜", "IST ES PIZZA? 🍕", "ICH LIEBE ES! 💖"],
+ angry:["ES IST 3 UHR! 😴", "MEIN DACH! 😱", "NIMM DIE TÜR! 🚪", "BÖSE GANS! 😡"],moon:["ZU COOL FÜR WEIHNACHTEN","ICH ARBEITE NUR NACHTS","IST NUR EINE PHASE","NETTER SCHLITTEN, NERD"],snow:["MEIN KOPF! 😵", "NICHT WIEDER 🙄", "HUIII! 🤪"],
+ cat:"JETZT MEINS 😼",full:"EINS REICHT 😅",street:"GRATIS! 👀",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÄNSEMODUS!",drive:"GANS LENKT. TIPPEN ZUM SPIELEN!",green:"WIRF, WENN DER PFEIL GRÜN IST",tap:"TIPP TIPP TIPP!",gifts:"GESCHENKE",all:"ZUSAMMEN",goose:"GANS",sky:"HIMMEL ANTIPPEN: FEUERWERK",
  share:"MIT FREUNDEN TEILEN",copied:"LINK KOPIERT!",post:"Frohe Weihnachten und schöne Feiertage! 🎄 Eine Gans hat etwas für dich:",
  ui:["Ton","Neu starten","Sprache","Leertaste drücken, um ein Geschenk abzuwerfen"]},
 fr:{name:"Français",lines:["JOYEUX NOËL","ET BONNES FÊTES"],tip:"HO HO HOP, TENEZ VOS BONNETS",
  up:"DE NOUS TOUS LÀ-HAUT À VOUS TOUS EN BAS!",cut:"AVIS: SUITE À DES COUPES BUDGÉTAIRES, CERTAINS RENNES ONT ÉTÉ REMPLACÉS.",broke:"L'OIE A CASSÉ LE MESSAGE! LÂCHE DES CADEAUX DANS LES CHEMINÉES POUR LE RÉPARER.",asleep:"PILOTE ENDORMI. L'OIE CONDUIT.",bye:"JOYEUX NOËL ET BONNES FÊTES À TOUS!",by:"CRÉÉ PAR",
- happy:["DES CHAUSSETTES. ENCORE.","UN CHIOT! AH. UN JAMBON.","UNE BRIQUE. J'ADORE!","UN BON POUR UN BON CADEAU!","PILES NON FOURNIES?!","TU Y AS PENSÉ!","POUR MOI? J'AI ÉTÉ SI VILAIN","MAMIE A EU UN DRONE!","MAIS C'EST MA LAMPE?","LE MEILLEUR PULL DU MONDE."],
- angry:["IL EST 3 H, KÉVIN!","MON TOIT!","ON A UNE PORTE","UNE ÉTOILE. PLUS JAMAIS HO","C'EST UNE OIE QUI A LANCÉ ÇA?"],moon:["TROP COOL POUR NOËL","JE NE BOSSE QUE LA NUIT","C'EST JUSTE UNE PHASE","JOLI TRAÎNEAU, L'INTELLO"],snow:["MA TÊTE!","PAS ENCORE","JE VOIS MA MAISON"],
- cat:"MA BOÎTE MAINTENANT",full:"C'EST BON, MERCI",street:"C'EST À MOI MAINTENANT",perfect:"PARFAIT!",honk:"HONK",ho:"HO HO HO!",mode:"MODE OIE!",drive:"L'OIE CONDUIT. TOUCHE ET JOUE!",green:"LÂCHE QUAND LA FLÈCHE EST VERTE",tap:"TAPE TAPE TAPE!",gifts:"CADEAUX",all:"ENSEMBLE",goose:"OIE",sky:"TOUCHE LE CIEL: FEUX D'ARTIFICE",
+ happy:["MEILLEUR JOUR! 🤩", "UN CHIOT?! 🐶", "MERCI PÈRE NOËL! 🎅", "YOUPI! 🎉", "DES CHAUSSETTES... 🧦😐", "À MOI! À MOI! 😍", "J'AI ÉTÉ SAGE 😇", "PAS AU LIT! 😜", "UNE PIZZA? 🍕", "J'ADORE! 💖"],
+ angry:["IL EST 3 H! 😴", "MON TOIT! 😱", "ET LA PORTE? 🚪", "VILAINE OIE! 😡"],moon:["TROP COOL POUR NOËL","JE NE BOSSE QUE LA NUIT","C'EST JUSTE UNE PHASE","JOLI TRAÎNEAU, L'INTELLO"],snow:["MA TÊTE! 😵", "PAS ENCORE 🙄", "YOUHOU! 🤪"],
+ cat:"À MOI 😼",full:"UN SUFFIT 😅",street:"CADEAU GRATUIT! 👀",perfect:"PARFAIT!",honk:"HONK",ho:"HO HO HO!",mode:"MODE OIE!",drive:"L'OIE CONDUIT. TOUCHE ET JOUE!",green:"LÂCHE QUAND LA FLÈCHE EST VERTE",tap:"TAPE TAPE TAPE!",gifts:"CADEAUX",all:"ENSEMBLE",goose:"OIE",sky:"TOUCHE LE CIEL: FEUX D'ARTIFICE",
  share:"PARTAGER À UN AMI",copied:"LIEN COPIÉ!",post:"Joyeux Noël et bonnes fêtes ! 🎄 Une oie a quelque chose pour toi :",
  ui:["Son","Recommencer","Langue","Appuyez sur Espace pour lâcher un cadeau"]},
 hi:{name:"हिन्दी",lines:["मेरी क्रिसमस","छुट्टियाँ मुबारक"],tip:"हो हो होशियार, टोपी संभालो",
  up:"ऊपर से हम सबकी ओर से नीचे आप सबको!",cut:"सूचना: बजट कटौती के कारण कुछ रेनडियर बदल दिए गए हैं।",broke:"हंस ने बधाई संदेश तोड़ दिया! उसे ठीक करने के लिए चिमनियों में तोहफ़े गिराओ।",asleep:"पायलट सो गया। अब हंस चला रहा है।",bye:"आप सभी को मेरी क्रिसमस और छुट्टियाँ मुबारक!",by:"बनाने वाले:",
- happy:["मोज़े। फिर से।","पिल्ला! ओह। ये तो आलू है।","ईंट! मुझे बहुत पसंद है!","गिफ़्ट कार्ड का गिफ़्ट कार्ड!","बैटरी साथ नहीं है?!","आपको याद था!","मेरे लिए? मैं तो शरारती था","दादी को ड्रोन मिला!","ये तो मेरा ही लैंप है?","सबसे बढ़िया स्वेटर!"],
- angry:["रात के 3 बजे हैं, केविन!","मेरी छत!","हमारे यहाँ दरवाज़ा भी है","एक स्टार। दोबारा हो हो नहीं","क्या ये हंस ने फेंका?"],moon:["मैं तो बहुत कूल हूँ","मैं सिर्फ़ रात में काम करता हूँ","ये बस एक दौर है","बढ़िया गाड़ी है"],snow:["मेरा सिर!","फिर से नहीं","मेरा घर दिख रहा है"],
- cat:"अब ये डिब्बा मेरा",full:"हमें मिल गया, शुक्रिया",street:"अब ये मेरा है",perfect:"एकदम सही!",honk:"हॉन्क",ho:"हो हो हो!",mode:"हंस मोड!",drive:"हंस चला रहा है। खेलने के लिए छुएँ!",green:"तीर हरा हो तो गिराओ",tap:"टैप टैप टैप!",gifts:"आपके तोहफ़े",all:"सबके",goose:"हंस",sky:"आतिशबाज़ी के लिए आसमान छुएँ",
+ happy:["सबसे अच्छा दिन! 🤩", "पिल्ला?! 🐶", "शुक्रिया सांता! 🎅", "याहू! 🎉", "मोज़े... 🧦😐", "ये मेरा है! 😍", "मैं अच्छा बच्चा हूँ 😇", "अब नींद नहीं! 😜", "पिज़्ज़ा है? 🍕", "बहुत बढ़िया! 💖"],
+ angry:["रात के 3 बजे हैं! 😴", "मेरी छत! 😱", "दरवाज़ा है ना! 🚪", "शैतान हंस! 😡"],moon:["मैं तो बहुत कूल हूँ","मैं सिर्फ़ रात में काम करता हूँ","ये बस एक दौर है","बढ़िया गाड़ी है"],snow:["मेरा सिर! 😵", "फिर से नहीं 🙄", "वाह! 🤪"],
+ cat:"अब मेरा 😼",full:"एक काफ़ी है 😅",street:"मुफ़्त तोहफ़ा! 👀",perfect:"एकदम सही!",honk:"हॉन्क",ho:"हो हो हो!",mode:"हंस मोड!",drive:"हंस चला रहा है। खेलने के लिए छुएँ!",green:"तीर हरा हो तो गिराओ",tap:"टैप टैप टैप!",gifts:"आपके तोहफ़े",all:"सबके",goose:"हंस",sky:"आतिशबाज़ी के लिए आसमान छुएँ",
  share:"दोस्त को भेजें",copied:"लिंक कॉपी हो गया!",post:"मेरी क्रिसमस और छुट्टियाँ मुबारक! 🎄 एक हंस आपके लिए कुछ लाया है:",
  ui:["आवाज़","फिर से शुरू करें","भाषा","तोहफ़ा गिराने के लिए स्पेस दबाएँ"]}
 };
@@ -689,10 +697,10 @@ let dlg=null,byKey="";const by=document.getElementById("by");
 function placeLink(){const on=!P&&phase==="finale"&&dialog&&dialog.t.includes(ME)&&dlg,key=on?dlg.join():"";if(key===byKey)return;byKey=key;by.hidden=!on;
   if(on){const k=S/(devicePixelRatio||1);["left","top","width","height"].forEach((n,i)=>{by.style[n]=dlg[i]*k+"px"})}}
 // phones open their own share sheet; elsewhere the link is copied
-const shareB=document.getElementById("share");let copiedAt=-9;
+const shareB=document.getElementById("share"),shareT=shareB.querySelector("span");let copiedAt=-9;
 shareB.onclick=async()=>{const url="https://khosla.dev/xmas"+(lang==="en"?"":"?lang="+lang);
   try{if(navigator.share&&matchMedia("(pointer: coarse)").matches)await navigator.share({text:L.post,url});else{await navigator.clipboard.writeText(L.post+" "+url);copiedAt=T}}catch(e){if(e.name!=="AbortError")open("https://x.com/intent/post?text="+encodeURIComponent(L.post)+"&url="+encodeURIComponent(url),"_blank","noopener")}};
-function placeShare(){const show=!P&&phase==="finale"&&pt>1.5,t=T-copiedAt<2?L.copied:L.share;if(shareB.hidden===show)shareB.hidden=!show;if(show){if(shareB.textContent!==t)shareB.textContent=t;const b=Math.round((H-ground+26)*S/(devicePixelRatio||1))+"px";if(shareB.style.bottom!==b)shareB.style.bottom=b}}
+function placeShare(){const show=!P&&phase==="finale"&&pt>1.5,t=T-copiedAt<2?L.copied:L.share;if(shareB.hidden===show)shareB.hidden=!show;if(show){if(shareT.textContent!==t)shareT.textContent=t;const b=Math.round((H-ground+26)*S/(devicePixelRatio||1))+"px";if(shareB.style.bottom!==b)shareB.style.bottom=b}}
 function drawDialog(){
   if(!dialog)return;const w=Math.min(W-8,244),lh=lang==="en"?10:lang==="hi"?14:11,up=lang==="hi"?3:lang==="en"?0:1,full=wrap(dialog.t,w-46),h=Math.max(34,full.length*lh+12),x=(W-w)>>1,y=H-h-4;
   let c=Math.floor((T-dialog.at)*38);R(x,y,w,h,INK);R(x+1,y+1,w-2,h-2,"#fff6e0");R(x+3,y+3,w-6,h-6,INK);R(x+4,y+4,w-8,h-8,"#211a52");
