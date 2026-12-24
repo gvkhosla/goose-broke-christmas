@@ -478,7 +478,7 @@ function drawDialog(){
   let c=Math.floor((T-dialog.at)*38);R(x,y,w,h,INK);R(x+1,y+1,w-2,h-2,"#fff6e0");R(x+3,y+3,w-6,h-6,INK);R(x+4,y+4,w-8,h-8,"#211a52");
   R(x+7,y+(h-24>>1),26,24,INK);R(x+8,y+(h-24>>1)+1,24,22,"#7d3d80");
   g.save();g.beginPath();g.rect(x+8,y+(h-24>>1)+1,24,22);g.clip();const py=y+(h-24>>1),j=c<dialog.t.length&&Math.floor(T*10)%2?1:0;
-  if(dialog.who==="santa")g.drawImage(SANTA,x+11,py+3-j);if(dialog.who==="goose")g.drawImage(GOOSE[1],0,0,20,12,x+0,py+1-j,40,24);
+  if(dialog.who==="santa")g.drawImage(SANTA,x+11,py+3-j);if(dialog.who==="goose")g.drawImage(GOOSE[1],8,0,12,12,x+8,py+1-j,24,24),g.drawImage(HAT,x+12,py-1-j);
   if(dialog.who==="corgi")g.drawImage(CORGI[1],12,0,13,14,x+7,py-3-j,26,28);if(dialog.who==="snow"){g.drawImage(SNOWBODY,x+14,py+14);g.drawImage(SNOWHEAD,x+14,py+4-j)}
   g.restore();
   full.forEach((l,i)=>{text(l.slice(0,Math.max(0,c)),x+39,y+((h-full.length*10)>>1)+1+i*10,"#fff");c-=l.length+1});
