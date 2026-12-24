@@ -469,11 +469,13 @@ function drawHud(){
       text(ch,x0+i*6*s,y+pop,on?TC[n%5]:"#5a4a86",s,"o");n++})});
 }
 function drawFoot(){
-  const y=ground+5+((H-ground-15)>>1),a="GIFTS "+score,b=P&&total+pending?"EVERYONE "+(total+pending):"";
-  if(phase==="play"){text(a,7,y,"#4a3f86");
-    const hint=auto?"TAP OR SPACE TO PLAY":combo>=3?"COMBO X"+combo:"";
-    if(auto){if(T%1.2<.85)ctext(hint,W/2,y-(W<250?0:0),"#c8273e")}else if(hint)ctext(hint,W/2,y,"#c8273e");
-    if(b&&!(auto&&W<270))text(b,W-7-tw(b),y,"#4a3f86");if(auto&&W<230)R(4,y-1,tw(a)+6,9,SNOW)}
+  const y=ground+5+((H-ground-15)>>1),ink="#4a3f86",red="#c8273e";
+  if(phase==="play"){ // one message at a time, so nothing overlaps on narrow screens
+    if(auto)ctext("GOOSE IS DRIVING. TAP TO PLAY!",W/2,y,red);
+    else if(!score)ctext("DROP WHEN THE ARROW IS GREEN",W/2,y,red);
+    else{const a="YOUR GIFTS "+score,all=P&&total+pending?"EVERYONE'S "+(total+pending):"",c=combo>=3?"COMBO X"+combo:"",wide=W>=320;
+      text(a,7,y,ink);if(c&&wide)ctext(c,W/2,y,red);
+      const right=c&&!wide?c:all;if(right)text(right,W-7-tw(right),y,right===c?red:ink)}}
   if(phase==="finale"){const t=topElf&&pt%8>4?"TOP ELF: "+String(topElf.name).toUpperCase().slice(0,14)+" "+topElf.n:window.footText||"TAP THE SKY FOR FIREWORKS";ctext(t,W/2,y,"#4a3f86")}
   if(phase==="title")ctext(window.footText||"HO HO HOLD ON TO YOUR HATS",W/2,y,"#4a3f86");
 }
