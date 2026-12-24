@@ -127,56 +127,56 @@ function wrap(t,px){const out=[];let l="";for(const w of t.split(" ")){if(tw((l+
 /* ---------- words, in eight languages ---------- */
 const LANGS={
 en:{name:"English",lines:["MERRY CHRISTMAS","HAPPY HOLIDAYS"],tip:"HO HO HOLD ON TO YOUR HATS",
- up:"FROM ALL OF US UP HERE TO ALL OF YOU DOWN THERE!",cut:"NOTICE: DUE TO BUDGET CUTS, SOME REINDEER HAVE BEEN REPLACED.",broke:"THE GOOSE BROKE THE GREETING! DROP PRESENTS IN CHIMNEYS TO FIX IT.",asleep:"PILOT ASLEEP. GOOSE IS DRIVING NOW.",bye:"MERRY CHRISTMAS AND HAPPY HOLIDAYS, EVERYONE!",by:"MADE BY",
+ up:"FROM ALL OF US UP HERE TO ALL OF YOU DOWN THERE!",cut:"NOTICE: DUE TO BUDGET CUTS, SOME REINDEER HAVE BEEN REPLACED.",broke:"THE GOOSE BROKE IT! DROP GIFTS DOWN THE CHIMNEYS TO FIX IT.",asleep:"PILOT ASLEEP. GOOSE IS DRIVING NOW.",bye:"MERRY CHRISTMAS AND HAPPY HOLIDAYS, EVERYONE!",by:"MADE BY",
  happy:["BEST DAY EVER! 🤩", "A PUPPY?! 🐶", "THANKS SANTA! 🎅", "WOOHOO! 🎉", "SOCKS... 🧦😐", "MINE! MINE! 😍", "I WAS SO GOOD 😇", "NO BEDTIME! 😜", "IS IT PIZZA? 🍕", "I LOVE IT! 💖"],
  angry:["IT'S 3 AM! 😴", "MY ROOF! 😱", "USE THE DOOR! 🚪", "BAD GOOSE! 😡"],moon:["TOO COOL FOR YULE","I ONLY WORK NIGHTS","IT'S JUST A PHASE","NICE SLEIGH, NERD"],snow:["MY HEAD! 😵", "NOT AGAIN 🙄", "WHEEE! 🤪"],
  cat:"MINE NOW 😼",full:"ONE IS ENOUGH 😅",street:"FREE GIFT! 👀",perfect:"PERFECT!",honk:"HONK",ho:"HO HO HO!",mode:"GOOSE MODE!",drive:"GOOSE IS DRIVING. TAP TO PLAY!",green:"DROP WHEN THE ARROW IS GREEN",tap:"TAP TAP TAP!",gifts:"YOUR GIFTS",all:"EVERYONE'S",goose:"GOOSE",sky:"TAP THE SKY FOR FIREWORKS",
  share:"SHARE WITH A FRIEND",copied:"LINK COPIED!",post:"Merry Christmas and happy holidays! 🎄 A goose has something for you:",
  ui:["Sound","Start over","Language","Press Space to drop a present"]},
 da:{name:"Dansk",lines:["GLÆDELIG JUL","OG GODT NYTÅR"],tip:"HO HO HOLD PÅ HUEN",
- up:"FRA OS ALLE HEROPPE TIL JER ALLE DERNEDE!",cut:"BEMÆRK: PÅ GRUND AF BESPARELSER ER NOGLE RENSDYR BLEVET UDSKIFTET.",broke:"GÅSEN ØDELAGDE HILSENEN! SMID GAVER I SKORSTENENE FOR AT FIKSE DEN.",asleep:"PILOTEN SOVER. NU STYRER GÅSEN.",bye:"GLÆDELIG JUL OG GODT NYTÅR TIL JER ALLE!",by:"LAVET AF",
+ up:"FRA OS ALLE HEROPPE TIL JER ALLE DERNEDE!",cut:"BEMÆRK: PÅ GRUND AF BESPARELSER ER NOGLE RENSDYR BLEVET UDSKIFTET.",broke:"GÅSEN ØDELAGDE DET! SMID GAVER I SKORSTENENE OG FIKS DET.",asleep:"PILOTEN SOVER. NU STYRER GÅSEN.",bye:"GLÆDELIG JUL OG GODT NYTÅR TIL JER ALLE!",by:"LAVET AF",
  happy:["BEDSTE DAG! 🤩", "EN HVALP?! 🐶", "TAK JULEMAND! 🎅", "JUHUU! 🎉", "SOKKER... 🧦😐", "MIN! MIN! 😍", "JEG VAR SÅ SØD 😇", "INGEN SENGETID! 😜", "ER DET PIZZA? 🍕", "JEG ELSKER DEN! 💖"],
  angry:["KL. ER 3! 😴", "MIT TAG! 😱", "BRUG DØREN! 🚪", "DUMME GÅS! 😡"],moon:["FOR SEJ TIL JUL","JEG ARBEJDER KUN OM NATTEN","DET ER BARE EN FASE","FLOT KANE, NØRD"],snow:["MIT HOVED! 😵", "IKKE IGEN 🙄", "HUIII! 🤪"],
  cat:"MIN NU 😼",full:"ÉN ER NOK 😅",street:"GRATIS GAVE! 👀",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÅSETID!",drive:"GÅSEN STYRER. TRYK OG SPIL!",green:"SLIP, NÅR PILEN ER GRØN",tap:"TRYK TRYK TRYK!",gifts:"DINE GAVER",all:"ALLES",goose:"GÅS",sky:"TRYK PÅ HIMLEN: FYRVÆRKERI",
  share:"DEL MED EN VEN",copied:"LINK KOPIERET!",post:"Glædelig jul og godt nytår! 🎄 En gås har noget til dig:",
  ui:["Lyd","Start forfra","Sprog","Tryk på mellemrum for at slippe en gave"]},
 sv:{name:"Svenska",lines:["GOD JUL","OCH GOTT NYTT ÅR"],tip:"HO HO HÅLL I MÖSSAN",
- up:"FRÅN ALLA OSS HÄR UPPE TILL ALLA ER DÄR NERE!",cut:"OBS: PÅ GRUND AV BESPARINGAR HAR VISSA RENAR BYTTS UT.",broke:"GÅSEN HADE SÖNDER HÄLSNINGEN! SLÄPP PAKET I SKORSTENARNA OCH LAGA DEN.",asleep:"PILOTEN SOVER. NU STYR GÅSEN.",bye:"GOD JUL OCH GOTT NYTT ÅR, ALLIHOPA!",by:"GJORT AV",
+ up:"FRÅN ALLA OSS HÄR UPPE TILL ALLA ER DÄR NERE!",cut:"OBS: PÅ GRUND AV BESPARINGAR HAR VISSA RENAR BYTTS UT.",broke:"GÅSEN HADE SÖNDER DEN! SLÄPP PAKET I SKORSTENARNA OCH LAGA DEN.",asleep:"PILOTEN SOVER. NU STYR GÅSEN.",bye:"GOD JUL OCH GOTT NYTT ÅR, ALLIHOPA!",by:"GJORT AV",
  happy:["BÄSTA DAGEN! 🤩", "EN VALP?! 🐶", "TACK TOMTEN! 🎅", "JIPPI! 🎉", "STRUMPOR... 🧦😐", "MIN! MIN! 😍", "JAG VAR SÅ SNÄLL 😇", "INGEN LÄGGDAGS! 😜", "ÄR DET PIZZA? 🍕", "JAG ÄLSKAR DEN! 💖"],
  angry:["KL. ÄR 3! 😴", "MITT TAK! 😱", "TA DÖRREN! 🚪", "DUMMA GÅS! 😡"],moon:["FÖR COOL FÖR JUL","JAG JOBBAR BARA NATT","DET ÄR BARA EN FAS","SNYGG SLÄDE, NÖRD"],snow:["MITT HUVUD! 😵", "INTE IGEN 🙄", "HUIII! 🤪"],
  cat:"MIN NU 😼",full:"EN RÄCKER 😅",street:"GRATIS PAKET! 👀",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÅSLÄGE!",drive:"GÅSEN STYR. TRYCK OCH SPELA!",green:"SLÄPP NÄR PILEN ÄR GRÖN",tap:"TRYCK TRYCK TRYCK!",gifts:"DINA PAKET",all:"ALLAS",goose:"GÅS",sky:"TRYCK PÅ HIMLEN: FYRVERKERI",
  share:"DELA MED EN VÄN",copied:"LÄNK KOPIERAD!",post:"God jul och gott nytt år! 🎄 En gås har något till dig:",
  ui:["Ljud","Börja om","Språk","Tryck på mellanslag för att släppa ett paket"]},
 no:{name:"Norsk",lines:["GOD JUL","OG GODT NYTTÅR"],tip:"HO HO HOLD PÅ LUA",
- up:"FRA ALLE OSS HER OPPE TIL ALLE DERE DER NEDE!",cut:"OBS: PÅ GRUNN AV BUDSJETTKUTT ER NOEN REINSDYR BYTTET UT.",broke:"GÅSA ØDELA HILSENEN! SLIPP GAVER I PIPENE FOR Å FIKSE DEN.",asleep:"PILOTEN SOVER. NÅ STYRER GÅSA.",bye:"GOD JUL OG GODT NYTTÅR, ALLE SAMMEN!",by:"LAGET AV",
+ up:"FRA ALLE OSS HER OPPE TIL ALLE DERE DER NEDE!",cut:"OBS: PÅ GRUNN AV BUDSJETTKUTT ER NOEN REINSDYR BYTTET UT.",broke:"GÅSA ØDELA DEN! SLIPP GAVER I PIPENE OG FIKS DEN.",asleep:"PILOTEN SOVER. NÅ STYRER GÅSA.",bye:"GOD JUL OG GODT NYTTÅR, ALLE SAMMEN!",by:"LAGET AV",
  happy:["BESTE DAGEN! 🤩", "EN VALP?! 🐶", "TAKK NISSEN! 🎅", "JIPPI! 🎉", "SOKKER... 🧦😐", "MIN! MIN! 😍", "JEG VAR SÅ SNILL 😇", "INGEN LEGGETID! 😜", "ER DET PIZZA? 🍕", "JEG ELSKER DEN! 💖"],
  angry:["KL. ER 3! 😴", "TAKET MITT! 😱", "BRUK DØRA! 🚪", "DUMME GÅS! 😡"],moon:["FOR KUL FOR JUL","JEG JOBBER BARE NATT","DET ER BARE EN FASE","FIN SLEDE, NERD"],snow:["HODET MITT! 😵", "IKKE IGJEN 🙄", "HUIII! 🤪"],
  cat:"MIN NÅ 😼",full:"ÉN ER NOK 😅",street:"GRATIS GAVE! 👀",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÅSEMODUS!",drive:"GÅSA STYRER. TRYKK OG SPILL!",green:"SLIPP NÅR PILEN ER GRØNN",tap:"TRYKK TRYKK TRYKK!",gifts:"DINE GAVER",all:"ALLES",goose:"GÅS",sky:"TRYKK PÅ HIMMELEN: FYRVERKERI",
  share:"DEL MED EN VENN",copied:"LENKE KOPIERT!",post:"God jul og godt nyttår! 🎄 En gås har noe til deg:",
  ui:["Lyd","Start på nytt","Språk","Trykk på mellomrom for å slippe en gave"]},
 nl:{name:"Nederlands",lines:["VROLIJK KERSTFEEST","FIJNE FEESTDAGEN"],tip:"HO HO HOU JE MUTS VAST",
- up:"VAN ONS ALLEMAAL HIERBOVEN VOOR JULLIE ALLEMAAL DAAR BENEDEN!",cut:"LET OP: DOOR BEZUINIGINGEN ZIJN SOMMIGE RENDIEREN VERVANGEN.",broke:"DE GANS HEEFT DE KERSTWENS GESLOOPT! GOOI CADEAUS IN DE SCHOORSTENEN OM HEM TE MAKEN.",asleep:"PILOOT SLAAPT. DE GANS STUURT NU.",bye:"VROLIJK KERSTFEEST EN FIJNE FEESTDAGEN, ALLEMAAL!",by:"GEMAAKT DOOR",
+ up:"VAN ONS ALLEMAAL HIERBOVEN VOOR JULLIE ALLEMAAL DAAR BENEDEN!",cut:"LET OP: DOOR BEZUINIGINGEN ZIJN SOMMIGE RENDIEREN VERVANGEN.",broke:"DE GANS SLOOPTE HEM! GOOI CADEAUS IN DE SCHOORSTENEN EN MAAK HEM WEER HEEL.",asleep:"PILOOT SLAAPT. DE GANS STUURT NU.",bye:"VROLIJK KERSTFEEST EN FIJNE FEESTDAGEN, ALLEMAAL!",by:"GEMAAKT DOOR",
  happy:["BESTE DAG OOIT! 🤩", "EEN PUPPY?! 🐶", "DANK JE, KERSTMAN! 🎅", "JOEPIE! 🎉", "SOKKEN... 🧦😐", "VAN MIJ! 😍", "IK WAS ZO LIEF 😇", "NIET NAAR BED! 😜", "IS HET PIZZA? 🍕", "GEWELDIG! 💖"],
  angry:["HET IS 3 UUR! 😴", "MIJN DAK! 😱", "NEEM DE DEUR! 🚪", "STOUTE GANS! 😡"],moon:["TE COOL VOOR KERST","IK WERK ALLEEN 'S NACHTS","HET IS MAAR EEN FASE","LEUKE SLEE, NERD"],snow:["MIJN HOOFD! 😵", "NIET WEER 🙄", "JOEHOE! 🤪"],
  cat:"NU VAN MIJ 😼",full:"ÉÉN IS GENOEG 😅",street:"GRATIS CADEAU! 👀",perfect:"PERFECT!",honk:"HONK",ho:"HO HO HO!",mode:"GANZENTIJD!",drive:"GANS STUURT. TIK OM TE SPELEN!",green:"GOOI ALS DE PIJL GROEN IS",tap:"TIK TIK TIK!",gifts:"CADEAUS",all:"SAMEN",goose:"GANS",sky:"TIK OP DE LUCHT VOOR VUURWERK",
  share:"DEEL MET EEN VRIEND",copied:"LINK GEKOPIEERD!",post:"Vrolijk kerstfeest en fijne feestdagen! 🎄 Een gans heeft iets voor je:",
  ui:["Geluid","Opnieuw beginnen","Taal","Druk op spatie om een cadeau te laten vallen"]},
 de:{name:"Deutsch",lines:["FROHE WEIHNACHTEN","SCHÖNE FEIERTAGE"],tip:"HO HO HOLT EURE MÜTZEN",
- up:"VON UNS ALLEN HIER OBEN AN EUCH ALLE DA UNTEN!",cut:"HINWEIS: WEGEN SPARMASSNAHMEN WURDEN EINIGE RENTIERE ERSETZT.",broke:"DIE GANS HAT DEN GRUSS KAPUTT GEMACHT! WIRF GESCHENKE IN DIE KAMINE UND REPARIERE IHN.",asleep:"PILOT SCHLÄFT. JETZT LENKT DIE GANS.",bye:"FROHE WEIHNACHTEN UND SCHÖNE FEIERTAGE EUCH ALLEN!",by:"GEMACHT VON",
+ up:"VON UNS ALLEN HIER OBEN AN EUCH ALLE DA UNTEN!",cut:"HINWEIS: WEGEN SPARMASSNAHMEN WURDEN EINIGE RENTIERE ERSETZT.",broke:"DIE GANS WAR'S! WIRF GESCHENKE IN DIE KAMINE UND REPARIERE DEN GRUSS.",asleep:"PILOT SCHLÄFT. JETZT LENKT DIE GANS.",bye:"FROHE WEIHNACHTEN UND SCHÖNE FEIERTAGE EUCH ALLEN!",by:"GEMACHT VON",
  happy:["BESTER TAG! 🤩", "EIN WELPE?! 🐶", "DANKE, SANTA! 🎅", "JUHU! 🎉", "SOCKEN... 🧦😐", "MEINS! MEINS! 😍", "ICH WAR SO BRAV 😇", "NICHT INS BETT! 😜", "IST ES PIZZA? 🍕", "ICH LIEBE ES! 💖"],
  angry:["ES IST 3 UHR! 😴", "MEIN DACH! 😱", "NIMM DIE TÜR! 🚪", "BÖSE GANS! 😡"],moon:["ZU COOL FÜR WEIHNACHTEN","ICH ARBEITE NUR NACHTS","IST NUR EINE PHASE","NETTER SCHLITTEN, NERD"],snow:["MEIN KOPF! 😵", "NICHT WIEDER 🙄", "HUIII! 🤪"],
  cat:"JETZT MEINS 😼",full:"EINS REICHT 😅",street:"GRATIS! 👀",perfect:"PERFEKT!",honk:"HONK",ho:"HO HO HO!",mode:"GÄNSEMODUS!",drive:"GANS LENKT. TIPPEN ZUM SPIELEN!",green:"WIRF, WENN DER PFEIL GRÜN IST",tap:"TIPP TIPP TIPP!",gifts:"GESCHENKE",all:"ZUSAMMEN",goose:"GANS",sky:"HIMMEL ANTIPPEN: FEUERWERK",
  share:"MIT FREUNDEN TEILEN",copied:"LINK KOPIERT!",post:"Frohe Weihnachten und schöne Feiertage! 🎄 Eine Gans hat etwas für dich:",
  ui:["Ton","Neu starten","Sprache","Leertaste drücken, um ein Geschenk abzuwerfen"]},
 fr:{name:"Français",lines:["JOYEUX NOËL","ET BONNES FÊTES"],tip:"HO HO HOP, TENEZ VOS BONNETS",
- up:"DE NOUS TOUS LÀ-HAUT À VOUS TOUS EN BAS!",cut:"AVIS: SUITE À DES COUPES BUDGÉTAIRES, CERTAINS RENNES ONT ÉTÉ REMPLACÉS.",broke:"L'OIE A CASSÉ LE MESSAGE! LÂCHE DES CADEAUX DANS LES CHEMINÉES POUR LE RÉPARER.",asleep:"PILOTE ENDORMI. L'OIE CONDUIT.",bye:"JOYEUX NOËL ET BONNES FÊTES À TOUS!",by:"CRÉÉ PAR",
+ up:"DE NOUS TOUS LÀ-HAUT À VOUS TOUS EN BAS!",cut:"AVIS: SUITE À DES COUPES BUDGÉTAIRES, CERTAINS RENNES ONT ÉTÉ REMPLACÉS.",broke:"L'OIE A TOUT CASSÉ! LÂCHE DES CADEAUX DANS LES CHEMINÉES POUR RÉPARER.",asleep:"PILOTE ENDORMI. L'OIE CONDUIT.",bye:"JOYEUX NOËL ET BONNES FÊTES À TOUS!",by:"CRÉÉ PAR",
  happy:["MEILLEUR JOUR! 🤩", "UN CHIOT?! 🐶", "MERCI PÈRE NOËL! 🎅", "YOUPI! 🎉", "DES CHAUSSETTES... 🧦😐", "À MOI! À MOI! 😍", "J'AI ÉTÉ SAGE 😇", "PAS AU LIT! 😜", "UNE PIZZA? 🍕", "J'ADORE! 💖"],
  angry:["IL EST 3 H! 😴", "MON TOIT! 😱", "ET LA PORTE? 🚪", "VILAINE OIE! 😡"],moon:["TROP COOL POUR NOËL","JE NE BOSSE QUE LA NUIT","C'EST JUSTE UNE PHASE","JOLI TRAÎNEAU, L'INTELLO"],snow:["MA TÊTE! 😵", "PAS ENCORE 🙄", "YOUHOU! 🤪"],
  cat:"À MOI 😼",full:"UN SUFFIT 😅",street:"CADEAU GRATUIT! 👀",perfect:"PARFAIT!",honk:"HONK",ho:"HO HO HO!",mode:"MODE OIE!",drive:"L'OIE CONDUIT. TOUCHE ET JOUE!",green:"LÂCHE QUAND LA FLÈCHE EST VERTE",tap:"TAPE TAPE TAPE!",gifts:"CADEAUX",all:"ENSEMBLE",goose:"OIE",sky:"TOUCHE LE CIEL: FEUX D'ARTIFICE",
  share:"PARTAGER À UN AMI",copied:"LIEN COPIÉ!",post:"Joyeux Noël et bonnes fêtes ! 🎄 Une oie a quelque chose pour toi :",
  ui:["Son","Recommencer","Langue","Appuyez sur Espace pour lâcher un cadeau"]},
 hi:{name:"हिन्दी",lines:["मेरी क्रिसमस","छुट्टियाँ मुबारक"],tip:"हो हो होशियार, टोपी संभालो",
- up:"ऊपर से हम सबकी ओर से नीचे आप सबको!",cut:"सूचना: बजट कटौती के कारण कुछ रेनडियर बदल दिए गए हैं।",broke:"हंस ने बधाई संदेश तोड़ दिया! उसे ठीक करने के लिए चिमनियों में तोहफ़े गिराओ।",asleep:"पायलट सो गया। अब हंस चला रहा है।",bye:"आप सभी को मेरी क्रिसमस और छुट्टियाँ मुबारक!",by:"बनाने वाले:",
+ up:"ऊपर से हम सबकी ओर से नीचे आप सबको!",cut:"सूचना: बजट कटौती के कारण कुछ रेनडियर बदल दिए गए हैं।",broke:"हंस ने तोड़ दिया! चिमनियों में तोहफ़े गिराओ और इसे ठीक करो।",asleep:"पायलट सो गया। अब हंस चला रहा है।",bye:"आप सभी को मेरी क्रिसमस और छुट्टियाँ मुबारक!",by:"बनाने वाले:",
  happy:["सबसे अच्छा दिन! 🤩", "पिल्ला?! 🐶", "शुक्रिया सांता! 🎅", "याहू! 🎉", "मोज़े... 🧦😐", "ये मेरा है! 😍", "मैं अच्छा बच्चा हूँ 😇", "अब नींद नहीं! 😜", "पिज़्ज़ा है? 🍕", "बहुत बढ़िया! 💖"],
  angry:["रात के 3 बजे हैं! 😴", "मेरी छत! 😱", "दरवाज़ा है ना! 🚪", "शैतान हंस! 😡"],moon:["मैं तो बहुत कूल हूँ","मैं सिर्फ़ रात में काम करता हूँ","ये बस एक दौर है","बढ़िया गाड़ी है"],snow:["मेरा सिर! 😵", "फिर से नहीं 🙄", "वाह! 🤪"],
  cat:"अब मेरा 😼",full:"एक काफ़ी है 😅",street:"मुफ़्त तोहफ़ा! 👀",perfect:"एकदम सही!",honk:"हॉन्क",ho:"हो हो हो!",mode:"हंस मोड!",drive:"हंस चला रहा है। खेलने के लिए छुएँ!",green:"तीर हरा हो तो गिराओ",tap:"टैप टैप टैप!",gifts:"आपके तोहफ़े",all:"सबके",goose:"हंस",sky:"आतिशबाज़ी के लिए आसमान छुएँ",
@@ -336,9 +336,11 @@ function addHouse(){
 const mouth=h=>ground-h.h-14-13;
 
 /* ---------- title letters ---------- */
+// the most even way to break a line in two
+function halves(l){const w=l.split(" ");if(w.length<2)return [l];let best=null;for(let i=1;i<w.length;i++){const p=[w.slice(0,i).join(" "),w.slice(i).join(" ")],m=Math.max(...p.map(q=>adv(q,10)));if(!best||m<best.m)best={m,p}}return best.p}
 function titleLayout(){
   const top=H>260?52:H>200?17:15,room=flyY-top-(H>260?18:14);let best=null;
-  const PT=PITCH();for(const ls of [LINES,LINES.flatMap(l=>l.split(" "))]){
+  const PT=PITCH();for(const ls of [LINES,[LINES[0],...halves(LINES[1])],[...halves(LINES[0]),LINES[1]],LINES.flatMap(halves),LINES.flatMap(l=>l.split(" "))]){
     const q=lang==="hi"?2:1,s=Math.min(6,Math.floor((W-14)/Math.max(...ls.map(l=>adv(l,10)/10))*q)/q,Math.floor(room/(ls.length*PT-(q>1?4:1))*q)/q);
     if(s>0&&(!best||s>best.s))best={s,ls};
   }
