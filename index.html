@@ -396,7 +396,11 @@ function go(p){phase=p;pt=0;finaleStep=0;
   if(p==="finale"){mode=0;buildTitle(calm.matches);play("yay")}
   if(p==="honk"){dialog=null;honk();if(!calm.matches)shake=.5;for(const l of letters){l.loose=true;l.vx=rnd(-40,40);l.vy=rnd(-90,-10);l.delay=0}}
 }
+// psst: five quick honks call her family
+let honks=[],flock=[];
 function honk(){honkAt=T;play("honk")}
+function pet(){honk();honks=honks.filter(t=>T-t<4);honks.push(T);if(honks.length>=5){honks=[];for(let i=0;i<34;i++)flock.push({x:-20-i*9-rnd(0,30),y:rnd(24,ground-34),v:rnd(75,120),z:Math.random()<.18?2:1,p:rnd(0,9),hat:Math.random()<.7,say:i%6===2})}}
+function drawFlock(){for(const b of flock){const x=Math.round(b.x),y=Math.round(b.y+Math.sin(T*3+b.p)*4);g.drawImage(GOOSE[Math.floor(T*12+b.p)%4],x,y,20*b.z,20*b.z);if(b.hat)g.drawImage(HAT,x+7*b.z,y-3*b.z,HAT.width*b.z,HAT.height*b.z);if(b.say&&x>10&&x<W-30&&T*2%3<2)speech(L.honk+"!",x+15*b.z,y-3)}}
 let sleigh=()=>({x:Math.round(Math.max(6,W*.1,Math.min(W*.24,W-196))+Math.max(0,Math.min(W*.24,W-150)-Math.max(6,W*.1,Math.min(W*.24,W-196)))*(lift?liftNow/lift:0)+Math.sin(T*.7)*3),y:Math.round(flyY-liftNow+Math.sin(T*2)*3)});
 const V0=20,GR=230,DRIFT=-12;
 const cruise=()=>phase==="finale"?0:mode>0?118:phase==="play"&&!auto?44+lit/LETTERS*16:44;
@@ -429,11 +433,12 @@ function poke(x,y){ // logical pixels
   if(phase==="boot"){go("title");return}
   if(phase==="title"){if(pt>1.2)go("honk");else for(const l of letters)l.delay=0;return}
   if(phase==="honk"){if(pt>1)go("play");return}
+  if(phase==="finale"&&x!=null){const s=sleigh();if(x>s.x+45&&x<s.x+70&&y>s.y-14&&y<s.y+26){pet();return}}
   if(phase==="finale"){if(x==null){x=rnd(20,W-20);y=rnd(20,flyY)}firework(x,y);return}
   if(x!=null){
     const s=sleigh();
     if(Math.hypot(x-moon.x,y-moon.y)<moon.r+3){moonCool=T+6;moonSay={t:pick(L.moon),at:T};return}
-    if(x>s.x+45&&x<s.x+70&&y>s.y-8&&y<s.y+26){honk();return}
+    if(x>s.x+45&&x<s.x+70&&y>s.y-14&&y<s.y+26){pet();idle=0;return}
     if(x>s.x+14&&x<s.x+44&&y>s.y-12&&y<s.y+16){hoAt=T;play("ho");return}
   }
   if(auto){auto=false;score=0;combo=0}
@@ -445,7 +450,7 @@ addEventListener("pointerup",()=>wake());
 addEventListener("keydown",e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
   if((k===" "||k==="enter"||k==="arrowdown")&&!e.repeat&&!(e.target.closest&&e.target.closest("button,select,a"))){e.preventDefault();poke()}
-  if(k==="h"){wake();honk()}
+  if(k==="h"){wake();pet()}
 });
 const snd=document.getElementById("snd"),again=document.getElementById("again");
 snd.onclick=()=>{soundOn=!soundOn;snd.setAttribute("aria-pressed",soundOn);if(soundOn){songKey="";wake()}else if(ac)ac.suspend()};
@@ -528,6 +533,7 @@ function update(dt){
     if(!p.dead&&p.y>ground-1){p.y=ground-1;if(p.bounced||p.vy<70)p.rest=true;else{p.rest=true;miss()}puffs.push({x:p.x,y:ground,at:T});if(p.mine&&!p.bounced)bubble({px:p},L.street,1.4)}
   }
   runParade(dt);
+  {const n=flock.length;for(const b of flock){const o=b.x;b.x+=b.v*dt;if(b.say&&o<W*.3&&b.x>=W*.3)play("honk")}flock=flock.filter(b=>b.x<W+40)}
   gifts=gifts.filter(p=>!p.dead&&p.x>-60);
   for(const b of bits){b.life-=dt;b.vy+=b.gr*dt;b.x+=b.vx*dt-(b.head?speed*dt:0);b.y+=b.vy*dt}bits=bits.filter(b=>b.life>0);
   for(const p of puffs)p.x-=speed*dt;puffs=puffs.filter(p=>T-p.at<.5);
@@ -736,7 +742,7 @@ function draw(){
   for(const s of snow)R(s.x,s.y,s.z>.95?2:1,s.z>.95?2:1,s.z>.7?"#fff":"#a79fd8");
   garland();if(phase==="play")drawHud();
   for(const l of letters){if(l.delay>0)continue;const w=!l.loose&&l.vy===0&&!calm.matches?Math.round(Math.sin(T*(phase==="finale"?5:2.4)+l.n*.5)*(phase==="finale"?2:1)):0;stamp(glyph(l.ch,l.s,phase==="finale"?TC[(l.n+Math.floor(T*2))%5]:l.col,"T"),l.x,l.y+w)}
-  teamTalk();if(phase!=="title"&&phase!=="finale")for(const b of bubbles){if(b.o.px)speech(b.t,b.o.px.x,b.o.px.y-8);else{const h=b.o,x=h.x-cam+(b.kind?h.pr:h.ch);if(x>-10&&x<W+10)speech(b.t,x,mouth(h)-(b.kind?6:h.done&&T-h.done<(mode>0?1.1:2)?30:2))}}
+  drawFlock();teamTalk();if(phase!=="title"&&phase!=="finale")for(const b of bubbles){if(b.o.px)speech(b.t,b.o.px.x,b.o.px.y-8);else{const h=b.o,x=h.x-cam+(b.kind?h.pr:h.ch);if(x>-10&&x<W+10)speech(b.t,x,mouth(h)-(b.kind?6:h.done&&T-h.done<(mode>0?1.1:2)?30:2))}}
   for(const p of pops){const a=T-p.at;if(a<.75||T*12%2<1)ctext(p.t,clamp(p.x-cam,tw(p.t)/2+3,W-tw(p.t)/2-3),p.y-Math.min(1,a*3)*10,p.c,1,"o")}
   if(mode>0&&T-modeAt<1.3){const a=T-modeAt,z=W>=250?3:2,by=Math.round(flyY+16),x=a<.15?(1-a/.15)*-W:0;R(0,by-6,W,7*z+12,INK);R(0,by-4,W,1,GOLD);R(0,by+7*z+3,W,1,GOLD);ctext(L.mode,W/2+x,by,TC[Math.floor(T*10)%5],z,"T")}
   if(moonSay&&T-moonSay.at<2.4&&phase==="play")speech(moonSay.t,moon.x,moon.y-moon.r-1);
