@@ -197,7 +197,7 @@ function resize(){
   const tall=Math.max(0,H-190),was=extra;extra=Math.min(50,tall*.22|0);for(const h of houses)h.h+=extra-was;
   ground=H-15-Math.min(24,tall*.08|0);flyY=ground-96-extra-Math.min(30,tall*.1|0);
   lift=clamp(flyY-48,0,32+Math.min(18,tall*.06|0));
-  const mr=W<230?15:H>260?24:18;moon={r:mr,x:Math.round(W<260?W-mr-5:W*.84),y:flyY+(H>260?-2:9)};
+  const mr=W<230?15:H>260?24:18;moon={r:mr,x:Math.round(Math.min(W-mr-9,W*.84)),y:flyY+(H>260?-2:9)};
   sky=paintSky();
   const hz=ground-20;
   stars=Array.from({length:W*H/900|0},()=>({x:rnd(0,W)|0,y:rnd(0,hz*.7)|0,p:rnd(0,9),b:Math.random()<.12}));
@@ -425,14 +425,32 @@ function drawMoon(){
     g.globalAlpha=1;R(x,0,1,y-r,INK);disc(x,y,r+1,INK);disc(x,y,r,"#7f8fc4");
     for(let j=-r;j<r;j+=5){const w=Math.sqrt(r*r-(j+2)**2);for(let i=-w;i<w-3;i+=5){const k=(Math.floor(i/5)*7+j*3+Math.floor(T*4))%11;R(x+i,y+j,4,4,k===0?"#fff":k===3||k===-3?TC[Math.abs(j)%5]:(i+j)%2>0?"#a9b8e6":"#93a3d6")}}
   }else{
-    g.globalAlpha=.12;disc(x,y,r+7,"#ffe9b0");disc(x,y,r+3,"#ffe9b0");g.globalAlpha=1;disc(x,y,r,"#ffe9b0");
-    disc(x-r*.5|0,y+r*.5|0,3,"#f0cf8c");disc(x+r*.6|0,y-r*.55|0,2,"#f0cf8c");disc(x+r*.5|0,y+r*.62|0,2,"#f0cf8c");
+    g.globalAlpha=.1;disc(x,y,r+8,"#ffe9b0");disc(x,y,r+4,"#ffe9b0");g.globalAlpha=1;
+    // round body with a soft shadow along the lower right edge
+    disc(x,y,r,"#e3b36f");for(let q=-r;q<=r;q++){const w=Math.floor(Math.sqrt(r*r+r*.8-q*q)),v=(r-1)*(r-1)+r*.8-(q+2)*(q+2),rw=v>0?Math.floor(Math.sqrt(v))-2:-99,e=Math.min(w,rw);if(e>-w)R(x-w,y+q,w+e+1,1,"#ffe7a8")}
+    const crater=(a,b,c)=>{const cx=x+Math.round(a*r),cy=y+Math.round(b*r);R(cx-c,cy-c+1,c*2+1,c*2-1,"#f3cf8e");R(cx-c+1,cy-c,c*2-1,c*2+1,"#f3cf8e")};
+    crater(-.52,.62,2);crater(-.12,.82,1);crater(.42,.68,1);
   }
-  // even the moon dressed up
-  for(let j=0;j<11;j++){const w=Math.round(1+j*1.05);R(x-w-1+(10-j>>1),y-r-9+j,w*2+3,1,INK);R(x-w+(10-j>>1),y-r-9+j,w*2+1,1,j>7?PAL.R:RED)}
-  R(x-14,y-r+1,29,6,INK);R(x-13,y-r+2,27,4,"#fff");R(x+3,y-r-13,7,7,INK);R(x+4,y-r-12,5,5,"#fff");
-  if(fin||T<moonCool){R(x-12,y-6,25,2,INK);R(x-11,y-5,10,6,INK);R(x+2,y-5,10,6,INK);R(x-9,y-4,3,1,"#fff");R(x+4,y-4,3,1,"#fff");R(x-4,y+6,9,2,INK);R(x+4,y+5,2,1,INK)}
-  else{const bl=T%5<.15;R(x-8,y-4,4,bl?1:4,INK);R(x+5,y-4,4,bl?1:4,INK);R(x-10,y+2,4,2,"#f5a98c");R(x+7,y+2,4,2,"#f5a98c");R(x-3,y+4,7,1,INK);R(x-2,y+5,5,1,INK)}
+  const ey=y-Math.round(r*.08),ex=Math.round(r*.36);
+  if(fin||T<moonCool){ // shades
+    const w=Math.round(r*.5);R(x-ex-w+2,ey-3,(ex+w)*2-3,2,INK);
+    for(const q of [-1,1]){const l=q<0?x-ex-w+3:x+ex-3;R(l,ey-2,w,4,INK);R(l+1,ey+2,w-2,1,INK);R(l+1,ey-1,2,1,"#fff");R(l+3,ey,1,1,"#8fa3e8")}
+    R(x-3,ey+7,6,1,INK);R(x+3,ey+6,2,1,INK);
+  }else{
+    const blink=T%5<.15;for(const q of [-1,1]){const l=x+q*ex-1;if(blink)R(l-1,ey+1,4,1,INK);else{R(l,ey-2,3,5,INK);R(l,ey-2,1,2,"#fff")}
+      R(x+q*Math.round(r*.62)-2,ey+4,4,2,"#f7a48b")}
+    R(x-3,ey+5,1,1,INK);R(x+3,ey+5,1,1,INK);R(x-2,ey+6,5,1,INK);R(x-1,ey+7,3,1,"#d9576a"); // open smile
+  }
+  // a floppy knitted hat: discs shrinking along a curve, so it bends over and hangs to one side
+  const sway=calm.matches?0:Math.sin(T*1.6)*.05,P=[[.04,-.72],[.12,-1.98],[-1.02+sway,-1.02]],N=26;
+  const hat=(grow,col,dx,dy,k)=>{for(let i=0;i<=N;i++){const u=i/N,a=(1-u)*(1-u),b=2*u*(1-u),c=u*u,rad=Math.round((r*.66*(1-u)+2)*k)+grow;disc(Math.round(x+(a*P[0][0]+b*P[1][0]+c*P[2][0])*r)+dx,Math.round(y+(a*P[0][1]+b*P[1][1]+c*P[2][1])*r)+dy,rad,col)}};
+  g.save();g.beginPath();g.rect(x-r*2,y-r*3,r*4,r*2.42|0);g.clip();
+  hat(1,INK,0,0,1);hat(0,"#a3223f",0,0,1);hat(-1,RED,-1,-1,.88);g.restore();
+  const bx=Math.round(x+P[2][0]*r),by=Math.round(y+P[2][1]*r)+2;disc(bx,by,4,INK);disc(bx,by,3,"#fff");R(bx,by+2,3,1,"#c3cfee");R(bx+2,by,1,2,"#c3cfee");
+  // fluffy brim that wraps around the forehead
+  const bw=Math.round(r*.92),brim=q=>y-Math.round(r*.84)+Math.round((q/bw)**2*r*.36);
+  for(let q=-bw-1;q<=bw+1;q++){const e=Math.max(0,Math.abs(q)-bw+2);R(x+q,brim(q)-1+e,1,8-e*2,INK)}
+  for(let q=-bw;q<=bw;q++){const e=Math.abs(q)>bw-1?1:0,f=(q+99)%4===0?1:0;R(x+q,brim(q)+e+f*0,1,6-e*2,"#fff");R(x+q,brim(q)+4,1,2-e,f||(q+99)%4===1?"#dfe7fb":"#c3cfee")}
 }
 function hills(par,base,amp,col,cap){for(let x=0;x<W;x++){const u=x+Math.floor(cam*par),y=Math.round(base-Math.abs(Math.sin(u*.017)*amp+Math.sin(u*.043+1)*amp*.45));R(x,y,1,ground-y,col);if(cap)R(x,y,1,2+(u*7%3),cap)}}
 function pines(par,base,col,snowc){const o=cam*par;for(let i=Math.floor(o/17)-1;i<(o+W)/17+1;i++){const v=Math.abs(i*7919%13),x=Math.round(i*17-o+v),h=16+v;for(let k=0;k<h;k++){const w=((k%7)+k*.3)*.75|0;R(x-w,base-h+k,w*2+1,1,col)}R(x-1,base-h,3,1,snowc);R(x-2,base-h+8,3,1,snowc);R(x-1,base,2,14,col)}}
