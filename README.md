@@ -24,11 +24,26 @@ Play in English, Dansk, Svenska, Norsk, Nederlands, Deutsch, Français or हि
 
 Do nothing and the goose drives. It loops on its own, so it works as a holiday screen too.
 
+## Let the goose loose in Pi Roam
+
+Got [Pi Roam](https://pi.dev/roam)? Paste this to Pi:
+
+```text
+Make a widget from this file, exactly as it is, and open it for me:
+https://raw.githubusercontent.com/gvkhosla/goose-broke-christmas/main/index.html
+```
+
+The goose moves in next to your chat. Everyone who opens the widget adds to one shared gift count, so get your team on it.
+
+Then make it yours. Try asking Pi:
+
+- "Put our team's names in the thank-you lines from the houses."
+- "Swap the corgi for my cat. She is orange and judgmental."
+- "Make the goose worse."
+
 ## How it works
 
 One file, [`index.html`](index.html). No build, no dependencies, no image or audio files in the game: the sprites, the pixel font and the chiptune carols (public-domain tunes) are all drawn and played by the code.
-
-It also runs as a widget in [Pi Roam](https://pi.dev/roam): paste `index.html` into one and everyone who opens it shares a gift count. That is the only thing the `pi.state` and `pi.presence` code does; on the web it stays off.
 
 `tools/record.sh` renders the [greeting video](videos/merry-christmas.mp4), the [gameplay video](videos/goose-mode.mp4) and the link preview. It needs Node, ffmpeg and [agent-browser](https://github.com/vercel-labs/agent-browser).
 
