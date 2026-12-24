@@ -1,0 +1,37 @@
+# The Goose Broke Christmas 🪿🎄
+
+A tiny pixel-art Christmas card you can play. Santa's reindeer budget got cut, a goose joined the team, and now the greeting is in pieces.
+
+**[Play it in your browser](https://gvkhosla.github.io/goose-broke-christmas/)**
+
+![Santa flies over snowy rooftops, a goose honks, the greeting falls down, then the disco moon comes out](preview.gif)
+
+## How to play
+
+| Do this | Get this |
+| --- | --- |
+| Tap, click or press Space | Drop a present. Aim for the chimney when its arrow turns green. |
+| Click the goose or press H | HONK. |
+| Click the moon or Santa | Opinions. |
+| Hit a snowman or a cat | See for yourself. |
+| Tap the sky in the finale | Fireworks |
+
+Do nothing and the goose drives. It loops on its own, so it works as a holiday screen too.
+
+## How it works
+
+One file, [`index.html`](index.html). No build, no dependencies, no image or audio files: the sprites, the pixel font and the chiptune carols (public-domain tunes) are all drawn and played by the code.
+
+Inside [Pi Roam](https://pi.dev), paste it into a widget and everyone who opens it shares one gift count and a top elf.
+
+`tools/record.sh` renders the [5-second video](merry-christmas-x.mp4). It needs Node, ffmpeg and [agent-browser](https://github.com/vercel-labs/agent-browser).
+
+## Thank you, Pi
+
+Made with Pi in Pi Roam, by Earendil. Thank you, Pi, for making this so much fun to make.
+
+## License
+
+[MIT](LICENSE). Remix it, share it, put your own goose in it.
+
+Merry Christmas and happy holidays, everyone!

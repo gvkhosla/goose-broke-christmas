@@ -1,0 +1,2 @@
+import http from"http";import fs from"fs";fs.rmSync("fr",{recursive:true,force:true});fs.mkdirSync("fr");
+http.createServer((q,r)=>{if(q.method==="POST"){const b=[];q.on("data",d=>b.push(d));q.on("end",()=>{fs.writeFileSync("fr/"+q.url.slice(1).replace(/[^\w.]/g,""),Buffer.concat(b));r.end("ok")})}else{r.setHeader("content-type","text/html");r.end(fs.readFileSync(new URL("../index.html",import.meta.url),"utf8").replace("<head>","<head><script>window.forceS=5;window.footText='WISHING YOU ALL THE HO HO HO'</script>"))}}).listen(8791,"127.0.0.1");
