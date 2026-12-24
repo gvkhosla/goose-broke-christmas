@@ -22,7 +22,7 @@ Do nothing and the goose drives. It loops on its own, so it works as a holiday s
 
 One file, [`index.html`](index.html). No build, no dependencies, no image or audio files: the sprites, the pixel font and the chiptune carols (public-domain tunes) are all drawn and played by the code.
 
-Inside [Pi Roam](https://pi.dev), paste it into a widget and everyone who opens it shares one gift count and a top elf.
+Inside [Pi Roam](https://pi.dev), paste it into a widget and everyone who opens it shares one gift count.
 
 `tools/record.sh` renders the [5-second video](merry-christmas-x.mp4). It needs Node, ffmpeg and [agent-browser](https://github.com/vercel-labs/agent-browser).
 

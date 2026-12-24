@@ -10,7 +10,7 @@
  cam=0;nextX=-30;houses=[];resize();go("title");for(const l of letters){l.delay=l.n*.022;l.y=-20}pt=.75;
  for(let i=0;i<N;i++){const t=i/F;clock=t;
   if(i===Math.round(1.95*F))go("honk");
-  if(i===Math.round(3.05*F)){letters=[];go("finale");window.footText="MADE WITH PI. THANKS, PI!";for(const l of letters){l.delay=l.n*.008;l.y=-10;l.vy=260}firework(60,60);firework(W-70,50)}
+  if(i===Math.round(3.05*F)){letters=[];go("finale");window.footText=" ";for(const l of letters){l.delay=l.n*.008;l.y=-10;l.vy=260}firework(60,60);firework(W-70,50)}
   if(i===Math.round(3.6*F))firework(W*.5,95);if(i===Math.round(4.1*F))firework(W*.62,110);if(i===Math.round(4.5*F)){firework(40,90);hoAt=T;play("ho")}
   update(1/F);draw();music();
   const b=await new Promise(r=>cv.toBlob(r));await fetch("/f"+String(i).padStart(4,"0")+".png",{method:"POST",body:b});
